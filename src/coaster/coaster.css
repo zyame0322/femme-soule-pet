@@ -1,0 +1,99 @@
+* { box-sizing: border-box; user-select: none; -webkit-user-drag: none; }
+html, body { margin: 0; overflow: hidden; background: transparent; }
+.hidden { display: none !important; }
+
+#hud-pill {
+  /* Measure the intrinsic width even when the native window is still folded. */
+  margin: 6px;
+  width: max-content;
+  min-width: 36px;
+  max-width: 280px;
+  height: 30px;
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  padding: 2px 4px 2px 7px;
+  border-radius: 999px;
+  border: 1px solid rgba(212, 163, 89, 0.65);
+  background: linear-gradient(115deg, rgba(54, 27, 49, 0.94), rgba(24, 13, 32, 0.88));
+  box-shadow: 0 2px 5px #160a1f66;
+  font: 12px 'Microsoft YaHei UI', system-ui, sans-serif;
+  color: #f6ecf8;
+  white-space: nowrap;
+  touch-action: none;
+  cursor: grab;
+}
+
+#coaster-grip { flex: none; color: #efc584; font-size: 15px; }
+#hud-pill.focused { cursor: pointer; font-variant-numeric: tabular-nums; }
+#hud-pill.dragging { cursor: grabbing; border-color: #ffe1a4; }
+#coaster-weather {
+  flex: none;
+  padding-inline: 2px;
+  color: #ffdcac;
+}
+#hud-sub-wrap {
+  flex: 0 1 auto;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  padding-inline: 3px;
+}
+#hud-sub-wrap.scrolling {
+  -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 3px, #000 calc(100% - 12px), transparent 100%);
+  mask-image: linear-gradient(90deg, transparent 0, #000 3px, #000 calc(100% - 12px), transparent 100%);
+}
+#hud-sub {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  white-space: nowrap;
+}
+#hud-sub.marquee {
+  gap: 32px;
+  will-change: transform;
+  animation: coaster-marquee var(--marquee-duration, 10s) linear infinite;
+}
+#hud-sub.marquee::after {
+  content: attr(data-marquee);
+  flex: none;
+}
+#hud-sub-wrap:hover #hud-sub.marquee {
+  animation-play-state: paused;
+}
+@keyframes coaster-marquee {
+  0%, 14% { transform: translateX(0); }
+  100% { transform: translateX(var(--marquee-shift, 0px)); }
+}
+@media (prefers-reduced-motion: reduce) {
+  #hud-sub.marquee { animation: none; }
+  #hud-sub.marquee::after { content: none; }
+  #hud-sub-wrap.scrolling { -webkit-mask-image: none; mask-image: none; }
+}
+button {
+  flex: none;
+  height: 22px;
+  min-width: 22px;
+  padding: 0 5px;
+  border: none;
+  border-radius: 999px;
+  background: transparent;
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+button:hover { background-color: #ffacd92e; }
+button:focus-visible { outline: 1px solid #ffd392; }
+#coaster-focus, #coaster-chat { font-size: 13px; }
+#coaster-toggle { font-size: 17px; color: #f2d5e6; }
+#pending-hint { min-width: 17px; }
+#pending-hint::before {
+  content: "";
+  display: block;
+  width: 7px;
+  height: 7px;
+  background: #ff6976;
+  border-radius: 50%;
+  box-shadow: 0 0 6px 2px #ff677d91;
+}

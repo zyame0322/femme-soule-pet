@@ -1,0 +1,266 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none';">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>万魔殿 · 桌宠偏好设置</title>
+  <link rel="stylesheet" href="./settings.css">
+  <script src="./settings.js" defer></script>
+</head>
+<body>
+  <header>
+    <div>
+      <div class="wordmark" lang="en">Pandemonium</div>
+      <h1>万魔殿 · 桌宠偏好设置</h1>
+    </div>
+    <svg aria-hidden="true" class="glass" viewBox="0 0 178 86" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round">
+      <path opacity=".36" d="M1 78h175M46 78a54 54 0 0 1 108 0M53 78a47 47 0 0 1 94 0"/>
+      <path d="M24 43q0 9-8 10 8 1 8 10 0-9 8-10-8-1-8-10ZM157 16q0 8-7 9 7 1 7 9 0-8 7-9-7-1-7-9ZM61 16v10m-5-5h10m84 32v8m-4-4h8"/>
+      <path d="M115 32a12 12 0 1 1 13 12m-10-12a9 9 0 1 1 12 9m-4-17 1 8 8-4m-13-3 5 7 7 4"/>
+      <path fill="#2b1727" d="M66 33h68l-30 24q-4 3-8 0Z"/>
+      <path fill="#963553" stroke="#f296a7" d="M77 39q12-3 23 0t23 0l-23 17Z"/>
+      <path stroke-width="1.5" d="m78 20 24 27m-2 12v11q0 4-13 5h26q-13-1-13-5"/>
+      <circle cx="96" cy="40" r="5" fill="#66273d"/>
+      <path d="M79 61v8m-4-4h8m43-4v4m-2-2h4M40 32v4m-2-2h4M105 10v8m-4-4h8"/>
+    </svg>
+  </header>
+  <nav role="tablist" aria-label="偏好分类">
+    <button role="tab" id="tab-pet" aria-controls="pet" aria-selected="true">外观与活动</button>
+    <button role="tab" id="tab-features" aria-controls="features" aria-selected="false" tabindex="-1">功能与挂件</button>
+    <button role="tab" id="tab-persona" aria-controls="persona" aria-selected="false" tabindex="-1">酒馆人设与记忆</button>
+    <button role="tab" id="tab-ai" aria-controls="ai" aria-selected="false" tabindex="-1">AI 与本机接口</button>
+  </nav>
+
+  <main inert>
+    <div role="tabpanel" id="pet" aria-labelledby="tab-pet">
+      <section>
+        <div id="pack-controls" hidden>
+          <h2><label for="pack">角色包</label></h2>
+          <div class="row">
+            <select id="pack" name="pet.activePack" aria-describedby="pack-summary"></select>
+            <button id="switch-pack">切换角色包</button>
+          </div>
+          <p id="pack-summary"></p>
+        </div>
+        <div class="row slider">
+          <label for="scale">桌宠大小</label>
+          <input type="range" id="scale" name="pet.scale" min="0.5" max="2" step="0.05">
+          <output for="scale" id="scale-value"></output>
+        </div>
+      </section>
+      <section>
+        <h2>活动与窗口</h2>
+        <label class="row">活动模式
+          <select name="physics.motionMode">
+            <option value="roam">自由漫游</option>
+            <option value="follow">温柔跟随鼠标</option>
+            <option value="stay">原地待着</option>
+          </select>
+        </label>
+        <label class="row">漫游方式
+          <select name="physics.roamStyle">
+            <option value="horizontal">沿工作区底边左右横走</option>
+            <option value="free2d">全桌面自由散步</option>
+          </select>
+        </label>
+        <p id="roam-note" hidden>请在「功能与挂件」中开启漫游与跟随。</p>
+        <div class="row slider">
+          <label for="bounce-damping">碰边弹力</label>
+          <input type="range" id="bounce-damping" name="physics.bounceDamping" min="0.2" max="0.92" step="0.02">
+          <output for="bounce-damping" id="bounce-damping-value"></output>
+        </div>
+        <label class="switch">始终置顶<input type="checkbox" name="pet.alwaysOnTop"></label>
+        <label class="switch">在任务栏中隐藏<input type="checkbox" name="pet.skipTaskbar"></label>
+        <label class="switch">只在当前显示器内活动<input type="checkbox" name="pet.confineToCurrentDisplay"></label>
+        <label class="switch">开机自动启动<input type="checkbox" name="pet.autoLaunch"></label>
+        <p>开启后随 Windows 登录自动启动；若移动了便携版程序位置，重新打开一次会自动更新路径。</p>
+      </section>
+    </div>
+
+    <div role="tabpanel" id="features" aria-labelledby="tab-features" hidden>
+      <section>
+        <h2>桌宠互动</h2>
+        <div class="grid choices" id="interactions"></div>
+      </section>
+      <section>
+        <h2>声音</h2>
+        <div class="grid choices">
+          <label><input type="checkbox" name="features.sfxAudio">互动音效</label>
+        </div>
+        <div class="row slider">
+          <label for="sfx-volume">音效音量</label>
+          <input type="range" id="sfx-volume" name="audio.sfxVolume" min="0" max="1" step="0.01">
+          <output for="sfx-volume" id="sfx-volume-value"></output>
+        </div>
+        <p>默认使用本地合成的轻音效，暂停和专注期间保持安静。</p>
+      </section>
+      <section>
+        <h2>挂件与服务</h2>
+        <div class="grid choices" id="services"></div>
+        <label class="switch">呼出或收起轻聊条（Alt + Shift + C）<input type="checkbox" name="features.chatHotkey"></label>
+        <label id="debug-controls" hidden><input type="checkbox" name="features.actionDebugBadge">显示动作调试角标</label>
+      </section>
+      <section>
+        <h2>Windows 听歌联动</h2>
+        <label class="switch">显示正在播放的歌曲<input type="checkbox" name="features.nowPlayingMusic"></label>
+        <label class="switch">切歌时显示气泡<input type="checkbox" name="music.showBubbleOnTrackChange"></label>
+        <label class="row">查询间隔（毫秒）<input name="music.pollIntervalMs" type="number" min="1000" max="60000" required></label>
+        <p>仅读取本机媒体会话。播放器需支持 Windows 媒体控制，歌曲信息会显示在桌面和托盘。</p>
+      </section>
+      <section>
+        <h2>Windows 自动全屏免打扰</h2>
+        <label class="switch">全屏或演示时隐藏并暂停<input type="checkbox" name="features.autoGamePause"></label>
+        <div class="grid">
+          <label>检测间隔（毫秒）<input name="autoGamePause.pollIntervalMs" type="number" min="1000" max="30000" required></label>
+          <label>连续确认次数<input name="autoGamePause.confirmPolls" type="number" min="1" max="10" step="1" required></label>
+        </div>
+        <p>根据系统通知状态判断，忙碌时也可能触发。单击托盘图标可随时叫回桌宠。</p>
+      </section>
+      <section>
+        <h2>天气气泡</h2>
+        <div class="grid">
+          <label>所在城市<select id="city"></select></label>
+          <label>刷新间隔（分钟）<input name="weather.refreshMinutes" type="number" min="5" max="360" step="any" required></label>
+        </div>
+        <div class="grid three" id="coordinates" hidden>
+          <label>城市名称<input name="weather.cityName" maxlength="40" required></label>
+          <label>纬度<input name="weather.latitude" type="number" min="-90" max="90" step="any" required></label>
+          <label>经度<input name="weather.longitude" type="number" min="-180" max="180" step="any" required></label>
+        </div>
+        <p>开启天气气泡后，桌宠会将所选经纬度发送到 Open-Meteo。</p>
+      </section>
+      <section>
+        <h2>收杯专注</h2>
+        <div class="grid">
+          <label>专注时长（分钟）<input name="focusTimer.defaultMinutes" type="number" min="1" max="180" step="any" required></label>
+        </div>
+      </section>
+    </div>
+
+    <div role="tabpanel" id="persona" aria-labelledby="tab-persona" hidden>
+      <section>
+        <h2>吧台对话</h2>
+        <div class="grid">
+          <label>关系阶段
+            <select name="persona.bartalkPhase">
+              <option value="P000">P000 · 初识</option>
+              <option value="P010">P010 · 苦涩</option>
+              <option value="P020">P020 · 依恋</option>
+              <option value="P030">P030 · 升温</option>
+              <option value="CHALLENGE">CHALLENGE · 共饮</option>
+            </select>
+          </label>
+          <label>AI 回复与语音字幕语言<select name="persona.locale">
+            <option value="zh-CN">简体中文</option>
+            <option value="ja-JP">日本語</option>
+          </select></label>
+        </div>
+        <div class="row slider">
+          <label for="intimacy">熟稔度</label>
+          <input type="range" id="intimacy" name="persona.intimacy" min="0" max="100">
+          <output for="intimacy" id="intimacy-value"></output>
+        </div>
+        <div class="grid choices">
+          <label><input type="checkbox" name="persona.romanceAllowed">允许恋爱互动</label>
+          <label><input type="checkbox" name="persona.nicknameAllowed">允许亲昵称呼</label>
+          <label><input type="checkbox" name="persona.horrorAllowed">允许恐怖元素</label>
+          <label><input type="checkbox" name="intoxication.circadianMoodBias">台词随时段变化</label>
+        </div>
+        <div class="grid">
+          <label>醉意衰减（点 / 分钟）<input type="number" name="intoxication.soberDecayPerMinute" min="0" max="20" step="any" required></label>
+          <label>闲置入睡（分钟）<input type="number" name="intoxication.sleepIdleMinutes" min="0" max="240" step="any" required></label>
+        </div>
+        <p>设为 0 可分别关闭自动醒酒和自动入睡。</p>
+      </section>
+      <section>
+        <h2>剧情解锁</h2>
+        <p>只向 AI 提供已勾选且符合当前关系阶段的前 3 条剧情。熟稔度和醉意不会自动解锁剧情。</p>
+        <div id="lore" class="choices"></div>
+      </section>
+      <section>
+        <h2>酒馆记忆与小账本</h2>
+        <p>听歌、专注和触摸计数只在本次运行有效。各接口的近期聊天保存在本机，与下方纸条和统计分开管理。</p>
+        <p id="memory-status" role="status" data-state="error" hidden>无法读取本机记忆，原文件已保留。下方仅显示本次运行的记录，退出后不会保存。</p>
+        <dl class="grid">
+          <div><dt>累计干杯</dt><dd id="drinks"></dd></div>
+          <div><dt>最常点的酒</dt><dd id="favorite"></dd></div>
+          <div><dt>陪伴次数</dt><dd id="sessions"></dd></div>
+          <div><dt>聊天总轮数（各接口）</dt><dd id="rounds"></dd></div>
+        </dl>
+        <div class="row">
+          <button class="danger" id="clear-memory">清空聊天历史</button>
+          <button class="danger" id="clear-stats">清空饮酒与陪伴统计</button>
+        </div>
+      </section>
+      <section id="notes">
+        <h2>关于你的小纸条 <output id="note-count"></output></h2>
+        <p>只保存你在这里写下的偏好，操作立即生效。手动聊天时会发给当前 AI 接口，切换接口后仍会附带。请勿填写敏感信息。</p>
+        <div class="row">
+          <input id="note" aria-label="小纸条内容" placeholder="例如，喜欢少糖的饮品（最多 80 字）" maxlength="80" autocomplete="off" spellcheck="false">
+          <button id="save-note">添加</button>
+          <button id="cancel-note" hidden>取消</button>
+        </div>
+        <div id="note-list"></div>
+        <button class="danger" id="clear-notes">清空长久偏好小纸条</button>
+      </section>
+    </div>
+
+    <div role="tabpanel" id="ai" aria-labelledby="tab-ai" hidden>
+      <section>
+        <h2>AI 伴侣</h2>
+        <label class="switch">启用 AI 对话<input type="checkbox" id="ai-chat-enabled"></label>
+        <p>开启 AI 对话后，你发送的消息、当前接口的近期聊天和手写小纸条会发送至以下地址。桌宠不会自动附带歌名、系统进程或 Agent 日志。</p>
+        <label>模型供应商预设<select name="ai.provider" required></select></label>
+        <label>接口地址（Base URL）<input type="url" name="ai.baseUrl" placeholder="https://example.com/v1" spellcheck="false" required></label>
+        <p>只填基础地址，省略 /chat/completions。远端须用 HTTPS。本机 Ollama 可填 http://localhost:11434/v1 并留空 Key。</p>
+        <p>填写新 Key、修改本机接口或测试连接成功后，保存时会自动开启 AI 对话；也可直接用上方开关随时启停。</p>
+        <label>模型名称（可编辑）<input name="ai.model" list="ai-models" maxlength="120" spellcheck="false" required></label>
+        <datalist id="ai-models"></datalist>
+        <label for="api-key">API Key</label>
+        <div class="row">
+          <input id="api-key" type="password" autocomplete="new-password" maxlength="512" spellcheck="false">
+          <button class="danger" id="clear-api-key">清除已存 Key</button>
+        </div>
+        <div class="row">
+          <button id="test-ai">测试 AI 连通性</button>
+          <p id="connection-status" role="status"></p>
+        </div>
+        <p>切换供应商或修改地址会清空未保存的 Key。更换接口时请重填或清除已存 Key。</p>
+        <p>系统支持加密时，密钥与令牌将在下次保存时加密。否则以明文保存在本机，请勿分享配置文件。</p>
+        <label class="row">记忆轮数（0–50）<input name="ai.memoryRounds" type="number" min="0" max="50" required></label>
+        <p>推荐 8–12 轮。设为 0 后不再保存或附带聊天历史。已有记录可在「酒馆人设与记忆」中清空。</p>
+        <label class="switch">手动聊天时附带当前城市与天气<input type="checkbox" name="ai.includeWeather"></label>
+        <p>默认关闭。开启后，只有天气气泡提供有效数据时才会附带城市、气温和天气简签，不附带经纬度。</p>
+        <label class="switch">空闲时主动发起 AI 心声<input type="checkbox" name="ai.proactiveWhisper"></label>
+      </section>
+      <section>
+        <h2>本机 Agent Hook</h2>
+        <p id="hook-status" role="status" data-state="error" hidden>本机接口启动失败。请更换端口，或释放端口后关闭并重新启用服务。</p>
+        <p>在「功能与挂件」启用后，本机程序可向桌宠发送消息。建议设置访问令牌。</p>
+        <label class="row">端口<input type="number" name="agentHook.port" min="1024" max="65535" required></label>
+        <label for="token">访问令牌</label>
+        <div class="row">
+          <input id="token" type="password" autocomplete="new-password" maxlength="256" spellcheck="false">
+          <button class="danger" id="clear-token">清除已存令牌</button>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer>
+    <p class="fan-notice">本作品为《酒鬼女神的酒诡》的非官方二次创作桌面宠物，由个人粉丝制作。原作及相关角色的权利归各自权利人所有。本作品未获官方背书。</p>
+    <div id="status" role="status">正在读取设置…</div>
+    <button id="reset" disabled>撤销更改</button>
+    <button id="save" class="primary" disabled>保存设置</button>
+  </footer>
+  <dialog aria-labelledby="confirm-title" aria-describedby="confirm-description">
+    <h2 id="confirm-title"></h2>
+    <p id="confirm-description"></p>
+    <div class="row">
+      <button id="cancel" autofocus>取消</button>
+      <button id="confirm" class="danger">确认清空</button>
+    </div>
+  </dialog>
+</body>
+</html>

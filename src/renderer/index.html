@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; media-src file:; img-src file:; base-uri 'none'; form-action 'none';" />
+  <title>梵·醺儿 · Desktop Pet</title>
+  <link rel="stylesheet" href="./styles/pet.css" />
+</head>
+<body>
+  <div id="pet-root" class="pet-root" data-stage="A" data-mode="idle">
+    <!-- Speech / inner thought bubble -->
+    <div id="bubble" class="bubble hidden" role="status" aria-live="polite">
+      <div id="bubble-text" class="bubble-text"></div>
+    </div>
+
+    <!-- Optional QA action code badge (top-right, strictly click-through) -->
+    <div id="action-debug-badge" class="action-debug-badge hidden" aria-hidden="true"></div>
+
+    <!-- Decoupled character render stage (WebM-Alpha / SpriteSheet / Live2D) -->
+    <div id="stage-wrap" class="stage-wrap">
+      <div id="stage-container" class="stage-container"></div>
+    </div>
+
+    <!-- Drink feed bar popover (double-click or right-click -> 喂酒) -->
+    <div id="drink-menu" class="popover hidden">
+      <div class="popover-title">🍸 万魔殿吧台 · 喂酒</div>
+      <div id="drink-list" class="drink-list"></div>
+      <div class="intox-bar-wrap" id="intox-bar-wrap">
+        <span id="intox-label">清醒 A · 0%</span>
+        <div class="intox-bar"><div id="intox-fill" class="intox-fill"></div></div>
+      </div>
+    </div>
+
+    <!-- Right-click custom context menu -->
+    <div id="ctx-menu" class="popover ctx-menu hidden"></div>
+  </div>
+
+  <script type="module" src="./core/app.js"></script>
+</body>
+</html>

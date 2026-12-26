@@ -1,0 +1,346 @@
+:root {
+  --bg-panel: rgba(20, 11, 23, 0.92);
+  --border-gold: rgba(212, 163, 89, 0.65);
+  --accent-pink: #ff2e93;
+  --accent-violet: #9333ea;
+  --text-main: #f6ecf8;
+  --text-thought: #bba5c4;
+}
+
+* { box-sizing: border-box; user-select: none; -webkit-user-drag: none; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: transparent;
+  font-family: 'Microsoft YaHei UI', system-ui, sans-serif;
+  color: var(--text-main);
+}
+
+.hidden { display: none !important; }
+
+.pet-root {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+}
+
+/* Ease only the class-driven effects. Keep the JS springs and both effects
+   in the same transform matrix sampled by the alpha hit tests. */
+@property --pet-peek {
+  syntax: '<number>';
+  inherits: false;
+  initial-value: 0;
+}
+
+@property --pet-squish {
+  syntax: '<number>';
+  inherits: false;
+  initial-value: 0;
+}
+
+.stage-wrap {
+  --pet-tilt-deg: 0deg;
+  --pet-scale-x: 1;
+  --pet-scale-y: 1;
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  transition: --pet-peek 0.22s cubic-bezier(0.22, 1, 0.36, 1), --pet-squish 0.16s ease-out;
+  transform-origin: center bottom;
+  transform: translateX(calc(var(--pet-peek) * 42%))
+    rotate(calc(var(--pet-tilt-deg) - var(--pet-peek) * 14deg))
+    scale(min(1.24, var(--pet-scale-x) + var(--pet-squish) * 0.08),
+          max(0.76, var(--pet-scale-y) - var(--pet-squish) * 0.1));
+}
+
+.stage-wrap.squish { --pet-squish: 1; }
+.stage-wrap.peek-left { --pet-peek: -1; }
+.stage-wrap.peek-right { --pet-peek: 1; }
+.stage-wrap.native-edge-peek.peek-left,
+.stage-wrap.native-edge-peek.peek-right { --pet-peek: 0; }
+
+.stage-wrap.wall-crawl {
+  overflow: hidden;
+  transform-origin: center center;
+  will-change: transform;
+  transform: translate3d(var(--crawl-x, 0px), var(--crawl-y, 0px), 0) rotate(var(--crawl-angle, 0deg));
+}
+
+.stage-wrap.wall-crawl .stage-container {
+  will-change: transform;
+  transform: translate3d(0, var(--crawl-dive, 0px), 0);
+}
+
+.stage-container {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+.stage-container video,
+.stage-container canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  pointer-events: none;
+}
+
+.stage-container video {
+  will-change: opacity, transform;
+  transform: translate3d(calc(var(--prealign-x, 0px) + var(--edge-slide-x, 0%)), var(--prealign-y, 0px), 0);
+}
+
+.stage-container.edge-slide-in video:not(.vfx-overlay) {
+  transition: transform 0.42s cubic-bezier(0.22, 1.12, 0.36, 1);
+}
+
+.stage-container.edge-slide-out video:not(.vfx-overlay) {
+  transition: transform 0.22s cubic-bezier(0.55, 0, 1, 0.45);
+}
+
+.stage-container .vfx-overlay {
+  z-index: 5;
+  pointer-events: none;
+  transform: translateZ(0);
+}
+
+.side-prop-wrap {
+  position: absolute;
+  bottom: var(--side-prop-bottom, 0px);
+  width: 42%;
+  height: 42%;
+  pointer-events: none;
+  z-index: 4;
+}
+
+.side-prop-wrap.side-left { left: 2%; }
+.side-prop-wrap.side-right { right: 2%; }
+.side-prop-wrap .prop-puff { transform: scale(1.25); }
+
+.side-prop-wrap.shatter-active > video,
+.stage-container.shatter-active > :not(.shatter-fx-canvas) {
+  visibility: hidden;
+}
+
+.stage-container .shatter-fx-canvas {
+  z-index: 6;
+  image-rendering: pixelated;
+}
+
+/* Speech & inner-thought bubble */
+.bubble {
+  position: absolute;
+  top: 6px;
+  left: var(--bubble-center, 50%);
+  transform: translateX(-50%);
+  width: max-content;
+  max-width: min(96%, var(--bubble-width, 96%));
+  padding: 7px 12px;
+  border-radius: 10px;
+  background: var(--bg-panel);
+  border: 1px solid var(--border-gold);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.55), 0 0 10px rgba(255, 46, 147, 0.22);
+  font-size: 12px;
+  line-height: 1.45;
+  z-index: 20;
+  pointer-events: auto;
+}
+
+.bubble.thought .bubble-text {
+  color: var(--text-thought);
+  font-style: italic;
+}
+
+.bubble-text {
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+  max-height: 122px;
+  overflow-y: auto;
+}
+
+/* Portrait headroom layout (e.g. 320x440): anchor 1:1 pet stage at bottom and
+   float the speech bubble cleanly above the horns inside the transparent top band. */
+@media (max-aspect-ratio: 9/10) {
+  .stage-wrap {
+    height: 100vw;
+  }
+
+  .bubble {
+    top: auto;
+    bottom: calc(100vw * 0.85 + 12px);
+  }
+
+  .bubble-text {
+    max-height: calc(100vh - 100vw * 0.85 - 32px);
+  }
+}
+
+/* At the ceiling only the space below the visible artwork is available.
+   Keep at least one scrollable line, even in the narrow standing shoe gap. */
+.pet-root.bubble-below .bubble {
+  top: calc(100% - max(30px, var(--pet-bottom-space) - 2px));
+  bottom: auto;
+  padding-block: 3px;
+  max-height: max(28px, var(--pet-bottom-space) - 4px);
+  overflow-y: auto;
+}
+
+/* 0.65x compact headroom (e.g. 208x286, bottom space ~21px): anchor below shoe line,
+   and clamp to a 20px floor so bottom:0 action clips never push the bubble out of viewport. */
+.pet-root.bubble-below.bubble-below-compact .bubble {
+  top: calc(100% - max(20px, var(--pet-bottom-space)));
+  padding: 1px 8px;
+  font-size: 11px;
+  line-height: 1.25;
+  max-height: max(20px, var(--pet-bottom-space));
+}
+
+.pet-root.bubble-below .bubble-text {
+  max-height: none;
+}
+
+/* Optional QA action code badge (top-right, strictly click-through) */
+.action-debug-badge {
+  position: absolute;
+  top: calc(var(--debug-badge-top, 0px) + 6px);
+  right: calc(var(--debug-badge-right, 0px) + 6px);
+  max-width: calc(100% - 12px);
+  padding: 2px 7px;
+  border-radius: 6px;
+  background: rgba(16, 9, 19, 0.84);
+  border: 1px solid rgba(212, 163, 89, 0.72);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.45);
+  font-family: 'Cascadia Mono', 'Consolas', 'Microsoft YaHei UI', monospace;
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.3;
+  color: #ffe7a8;
+  letter-spacing: 0.2px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  z-index: 25;
+  pointer-events: none;
+}
+
+/* Popover panels (Drink feed menu, Context menu) */
+.popover {
+  position: absolute;
+  left: 50%;
+  bottom: 36px;
+  transform: translateX(-50%);
+  min-width: min(214px, 94%);
+  max-height: calc(100% - 42px);
+  overflow-y: auto;
+  max-width: 94%;
+  padding: 8px;
+  border-radius: 10px;
+  background: var(--bg-panel);
+  border: 1px solid var(--border-gold);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.65);
+  z-index: 30;
+  pointer-events: auto;
+}
+
+.pet-root.bubble-below .popover {
+  left: var(--bubble-center);
+  min-width: min(214px, var(--bubble-width));
+  max-width: var(--bubble-width);
+  max-height: calc(100% - var(--pet-clipped-top) - 42px);
+}
+
+.popover-title {
+  font-size: 12px;
+  font-weight: 700;
+  color: #f3d299;
+  margin-bottom: 6px;
+  padding-bottom: 4px;
+  border-bottom: 1px solid rgba(212, 163, 89, 0.25);
+}
+
+.drink-list, .popover, .bubble-text {
+  scrollbar-width: thin;
+  scrollbar-color: #a77891 transparent;
+}
+
+.drink-list {
+  max-height: 176px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.drink-delta { color: #ebc283; white-space: nowrap; }
+
+.menu-btn {
+  flex-shrink: 0;
+  width: 100%;
+  text-align: left;
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--text-main);
+  border: 1px solid rgba(255, 46, 147, 0.22);
+  border-radius: 6px;
+  padding: 5px 8px;
+  font-size: 12px;
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+/* Keep the seven standard actions visible at the default 208 × 286 size. */
+.ctx-menu .menu-btn {
+  padding-block: 4px;
+  line-height: 16px;
+}
+
+.menu-btn.menu-group {
+  margin-top: 6px;
+  border-top-color: var(--border-gold);
+}
+
+.menu-btn:disabled {
+  cursor: default;
+  opacity: 0.5;
+}
+
+.menu-btn:enabled:hover,
+.menu-btn:focus-visible {
+  background: rgba(255, 46, 147, 0.24);
+  border-color: var(--accent-pink);
+}
+
+.intox-bar-wrap {
+  margin-top: 7px;
+  font-size: 11px;
+  color: var(--text-thought);
+}
+
+.intox-bar {
+  margin-top: 3px;
+  height: 5px;
+  border-radius: 99px;
+  background: rgba(255, 255, 255, 0.1);
+  overflow: hidden;
+}
+
+.intox-fill {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, #ff7eb6, var(--accent-pink), var(--accent-violet));
+  transition: width 0.3s ease;
+}

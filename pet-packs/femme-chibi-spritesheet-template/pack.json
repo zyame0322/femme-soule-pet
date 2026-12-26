@@ -1,0 +1,154 @@
+{
+  "id": "femme-chibi-spritesheet-template",
+  "name": "梵·醺儿 · Q版帧序列模板包",
+  "version": "0.1.0",
+  "rendererType": "sprite-sheet",
+  "canvas": { "width": 640, "height": 360, "groundYRatio": 0.92 },
+  "hitZones": {
+    "horns": { "x": [0.30, 0.70], "y": [0.00, 0.20] },
+    "head":  { "x": [0.28, 0.72], "y": [0.12, 0.58] },
+    "face":  { "x": [0.36, 0.64], "y": [0.27, 0.56] },
+    "body":  { "x": [0.34, 0.66], "y": [0.56, 0.92] },
+    "tail":  { "x": [0.64, 0.84], "y": [0.53, 0.92] }
+  },
+  "animations": {
+    "idle": {
+      "A": [{ "file": "sprites/idle_a.png", "cols": 3, "rows": 3, "frames": 8, "fps": 10, "loop": true, "weight": 1 }],
+      "B": [{ "file": "sprites/idle_b.png", "cols": 3, "rows": 3, "frames": 8, "fps": 10, "loop": true, "weight": 1 }],
+      "C": [{ "file": "sprites/idle_c.png", "cols": 3, "rows": 3, "frames": 8, "fps": 8, "loop": true, "weight": 1 }]
+    },
+    "actions": {
+      "cheers_A":  { "file": "sprites/cheers_a.png", "cols": 3, "rows": 2, "frames": 6, "fps": 10, "loop": false },
+      "cheers_B":  { "file": "sprites/cheers_b.png", "cols": 3, "rows": 2, "frames": 6, "fps": 10, "loop": false },
+      "cheers_C":  { "file": "sprites/cheers_c.png", "cols": 3, "rows": 2, "frames": 6, "fps": 8, "loop": false },
+      "drink_A":   { "file": "sprites/drink_a.png", "cols": 3, "rows": 3, "frames": 8, "fps": 10, "loop": false },
+      "drink_B":   { "file": "sprites/drink_b.png", "cols": 3, "rows": 3, "frames": 8, "fps": 10, "loop": false },
+      "drink_C":   { "file": "sprites/drink_c.png", "cols": 3, "rows": 3, "frames": 8, "fps": 8, "loop": false },
+      "puke":      { "file": "sprites/puke.png", "cols": 4, "rows": 3, "frames": 12, "fps": 10, "loop": false },
+      "bow":       { "file": "sprites/bow.png", "cols": 3, "rows": 2, "frames": 6, "fps": 10, "loop": false },
+      "edgePeek":  { "file": "sprites/edge_peek.png", "cols": 2, "rows": 2, "frames": 4, "fps": 6, "loop": true },
+      "focusIdle": { "file": "sprites/focus_idle.png", "cols": 3, "rows": 3, "frames": 8, "fps": 6, "loop": true }
+    },
+    "sleep": {
+      "start": [{ "file": "sprites/sleep_start.png", "cols": 3, "rows": 2, "frames": 6, "fps": 8, "loop": false }],
+      "loop":  [{ "file": "sprites/sleep_loop.png", "cols": 2, "rows": 2, "frames": 4, "fps": 4, "loop": true }],
+      "end":   [{ "file": "sprites/sleep_end.png", "cols": 3, "rows": 2, "frames": 6, "fps": 8, "loop": false }]
+    },
+    "agentStatus": {
+      "thinking": "bow",
+      "working": "cheers_B",
+      "done": "cheers_A",
+      "error": "puke"
+    }
+  },
+  "drinks": [
+    {
+      "id": "water", "name": "水", "delta": -20,
+      "lines": ["呼，凉丝丝的。连角尖都清醒了。", "谢谢你记得给我留杯水。刚才讲故事，讲得嗓子都冒烟啦。"],
+      "lineSources": ["原创拟写", "原创拟写"]
+    },
+    {
+      "id": "hellmouth", "name": "地狱味美思", "delta": 8,
+      "lines": ["薄荷叶归我，橙皮卷给你当小恶魔的角，怎么样？", "闻到那点草木香了吗？我家酒馆的门一推开，就是这个味道。"],
+      "lineSources": ["原创拟写", "原创拟写"]
+    },
+    {
+      "id": "hellquila", "name": "地狱龙舌兰", "delta": 14,
+      "lines": ["嘶，青柠好酸！刚才皱鼻子那一下，你没看见吧？", "杯沿的盐少了一小块。好吧，我承认，偷尝了一口。"],
+      "lineSources": ["原创拟写", "原创拟写"]
+    },
+    {
+      "id": "hellspirytus", "romanceLineIndices": [0], "name": "地狱生命之水", "delta": 65, "action": "puke",
+      "lines": ["亲爱的，借我靠一下……怎么连你的影子都在转呀？", "呜，太烈了……帮我把杯子挪远点，我得缓缓。"],
+      "lineSources": ["原创拟写", "原创拟写"]
+    },
+    {
+      "id": "lucifabsinthe", "name": "路西法苦艾酒", "delta": 30,
+      "lines": ["一滴水进去，整片绿雾就升起来啦。像不像我变身的时候？", "苦得我尾巴都打结了……糖罐在你手边吗？"],
+      "lineSources": ["原创拟写", "原创拟写"]
+    },
+    {
+      "id": "belphemead", "name": "贝尔芬格蜂蜜酒", "delta": 16,
+      "lines": ["蜂蜜黏住嘴角啦。唔，笑一下就露馅了。", "这杯闻起来像晒过太阳的被子。让我趴会儿，就一会儿……"],
+      "lineSources": ["原创拟写", "原创拟写"]
+    },
+    {
+      "id": "asmoretto", "name": "阿斯莫德杏仁酒", "delta": 18,
+      "lines": ["这股杏仁香，跟我偷偷藏在吧台底下的饼干一模一样。", "咦，杯底还有颗樱桃！今天的小奖品归我啦。"],
+      "lineSources": ["原创拟写", "原创拟写"]
+    },
+    {
+      "id": "satavodka", "name": "撒旦伏特加", "delta": 28,
+      "lines": ["杯壁都结霜了。等我给你画只小恶魔……哎呀，角化了。", "好冰！尾巴，快给我暖暖手。"],
+      "lineSources": ["原创拟写", "原创拟写"]
+    },
+    {
+      "id": "mammotreau", "romanceLineIndices": [0], "name": "玛门君度", "delta": 22,
+      "lines": ["亲爱的，这枚橙皮戒指，你愿意收下吗？", "橙子香飘到门口啦。玛门要是闻见，准得来收香气税。"],
+      "lineSources": ["原创拟写", "原创拟写"]
+    },
+    {
+      "id": "leviavit", "name": "利维坦阿夸维特", "delta": 24,
+      "lines": ["嘘，听见海浪了吗？……哦，是我在晃冰块。", "杯里的小船靠岸啦。船长梵·醺儿，申请在吧台歇脚！"],
+      "lineSources": ["原创拟写", "原创拟写"]
+    },
+    {
+      "id": "beelzebourbon", "romanceLineIndices": [0], "name": "别西卜波本", "delta": 26,
+      "lines": ["我说喜欢的时候，你怎么只看着杯子呀？", "焦糖、香草，还有一点木头香。完了，我开始想吃布丁了。"],
+      "lineSources": ["原创拟写", "原创拟写"]
+    },
+    {
+      "id": "astaquila", "romanceLineIndices": [0], "name": "阿斯塔龙舌兰", "delta": 15,
+      "lines": ["亲爱的，杯垫背面那颗心是我画的。只给你看一眼哦。", "瞧，晚霞都沉到杯底啦。怪不得窗外黑得这么快。"],
+      "lineSources": ["原创拟写", "原创拟写"]
+    }
+  ],
+  "lines": {
+    "morning": [
+      "早呀。第一缕阳光落进杯子里，今天的特调就算做好啦。",
+      "早起的恶魔有铃铛……唔，还是先让它再睡一会儿吧。"
+    ],
+    "afternoon": [
+      "午后的冰块总是偷懒，躺在杯底，一翻身就小了一圈。",
+      "嘻嘻，下午茶的茶杯也能碰杯。叮！"
+    ],
+    "evening": [
+      "傍晚啦。万魔殿的灯，一盏给吧台，一盏给你。",
+      "晚霞这么浓，往杯沿抹一点，就不用糖霜了吧？"
+    ],
+    "lateNight": [
+      "夜深啦。把铃铛捂好……今晚就轻轻碰一下杯吧。",
+      "吧台上还留着一杯水。想歇一会儿的话，这里很安静哦。"
+    ],
+    "idle_A": [
+      "亲爱的，来啦。今天第一声碰杯，要不要留给我？",
+      "吧台上这排杯子，刚刚明明摆齐了呀。谁又偷偷挪了半格？",
+      "这里也算吧台边吧？我就坐一小会儿。"
+    ],
+    "idle_B": [
+      "欸嘿嘿，杯子一碰就成了一对。那我呢？",
+      "冰块少了一颗……哦，原来是害羞得融化啦！",
+      "刚才那声叮，是杯子，还是我脖子上的铃铛？"
+    ],
+    "idle_C": [
+      "啊哈哈……吧台又走歪啦！",
+      "咦……我明明只举了一只杯子呀。",
+      "……就这样。安静一会儿也很好。"
+    ],
+    "innerThoughts": [
+      "（先把铃铛捂住。嘘……）",
+      "（杯子留在手边，就随时都能碰杯了吧。）",
+      "（……今天的满分，也不用拿什么来换。）"
+    ],
+    "pokeMemory": [
+      "嗯？想点单，还是想点我呀？",
+      "第二下，算是跟我碰杯啦？",
+      "第三下啦，酒杯也没你这么会敲。再敲我要收‘诡计税’咯！",
+      "第四下。诡计税就收一小会儿安静，好吗？",
+      "先停一下，亲爱的。我也要喘口气。"
+    ],
+    "sleepStart": ["杯子先放这儿……我也要像酒一样，睡一小会儿。"],
+    "sleepRefuse": ["唔……碰杯……小声一点……", "再睡五分钟……就能陈酿好了……"],
+    "sleepEnd": ["嗯……醒啦。梦里的第一声干杯，留到现在才算数。"]
+  }
+}

@@ -1,0 +1,2284 @@
+{
+  "id": "femme-chibi-webm",
+  "name": "梵·醺儿 · Q版正片透明包 (预览版)",
+  "author": "zyame0322 (local personal pack)",
+  "version": "0.1.0",
+  "rendererType": "webm-alpha",
+  "canvas": {
+    "width": 512,
+    "height": 512,
+    "groundYRatio": 0.9,
+    "visualInsets": {
+      "top": 0.19,
+      "right": 0.16,
+      "bottom": 0.1,
+      "left": 0.16
+    }
+  },
+  "hitZones": {
+    "horns": [
+      {
+        "x": [
+          0.28,
+          0.4
+        ],
+        "y": [
+          0.18,
+          0.31
+        ]
+      },
+      {
+        "x": [
+          0.6,
+          0.72
+        ],
+        "y": [
+          0.18,
+          0.31
+        ]
+      }
+    ],
+    "ears": [
+      {
+        "x": [
+          0.14,
+          0.35
+        ],
+        "y": [
+          0.28,
+          0.48
+        ]
+      },
+      {
+        "x": [
+          0.65,
+          0.86
+        ],
+        "y": [
+          0.28,
+          0.48
+        ]
+      }
+    ],
+    "head": {
+      "x": [
+        0.24,
+        0.76
+      ],
+      "y": [
+        0.19,
+        0.51
+      ]
+    },
+    "face": {
+      "x": [
+        0.35,
+        0.65
+      ],
+      "y": [
+        0.31,
+        0.51
+      ]
+    },
+    "body": {
+      "x": [
+        0.31,
+        0.69
+      ],
+      "y": [
+        0.51,
+        0.9
+      ]
+    },
+    "tail": {
+      "x": [
+        0.55,
+        0.78
+      ],
+      "y": [
+        0.73,
+        0.89
+      ]
+    }
+  },
+  "animations": {
+    "idle": {
+      "A": [
+        {
+          "file": "webm/idle_a_fast4f.webm",
+          "weight": 100,
+          "anchor": true
+        },
+        {
+          "file": "webm/cheer_nod_a.webm",
+          "weight": 1,
+          "postDrink": true,
+          "intro": "cheer_nod_A_in",
+          "outro": "cheer_nod_A_out",
+          "visualInsets": {
+            "top": 0.18,
+            "right": 0.13,
+            "bottom": 0.09,
+            "left": 0.12
+          }
+        }
+      ],
+      "B": [
+        {
+          "file": "webm/idle_b_anchor_v1.webm",
+          "weight": 65,
+          "anchor": true
+        },
+        {
+          "file": "webm/idle_b_anchor_v2.webm",
+          "weight": 35,
+          "returnToAnchor": [
+            4,
+            12.5
+          ]
+        },
+        {
+          "file": "webm/poke_b1_bounce.webm",
+          "weight": 1,
+          "postDrink": true,
+          "transition": "puff",
+          "visualInsets": {
+            "top": 0.18,
+            "right": 0.1,
+            "bottom": 0.06,
+            "left": 0.1
+          }
+        },
+        {
+          "file": "webm/idle_b_b2.webm",
+          "weight": 1,
+          "postDrink": true,
+          "transition": "puff"
+        },
+        {
+          "file": "webm/cheer_nod_b.webm",
+          "weight": 1,
+          "postDrink": true,
+          "intro": "cheer_nod_B_in",
+          "outro": "cheer_nod_B_out"
+        }
+      ],
+      "C": [
+        {
+          "file": "webm/idle_c_c01.webm",
+          "behavior": "wall-crawl",
+          "baselineRatio": 1.0,
+          "visualInsets": {
+            "top": 0.7,
+            "right": 0.22,
+            "bottom": 0.0,
+            "left": 0.21
+          },
+          "weight": 8,
+          "transition": "shatter"
+        },
+        {
+          "file": "webm/idle_c_c03.webm",
+          "visualInsets": {
+            "top": 0.19,
+            "right": 0.24,
+            "bottom": 0.1,
+            "left": 0.24
+          },
+          "weight": 1,
+          "postDrink": true,
+          "transition": "puff"
+        },
+        {
+          "file": "webm/idle_c_c07.webm",
+          "behavior": "bumper-bounce",
+          "visualInsets": {
+            "top": 0.25,
+            "right": 0.21,
+            "bottom": 0.24,
+            "left": 0.21
+          },
+          "weight": 8,
+          "transition": "puff"
+        },
+        {
+          "file": "webm/idle_c_anchor_v3.webm",
+          "weight": 40,
+          "anchor": true
+        },
+        {
+          "file": "webm/idle_c_anchor_v1.webm",
+          "weight": 20,
+          "anchor": true
+        },
+        {
+          "file": "webm/drunk_sway_c.webm",
+          "weight": 8,
+          "transition": "puff"
+        },
+        {
+          "file": "webm/vfx_shadow_c.webm",
+          "weight": 6,
+          "transition": "shatter",
+          "returnToAnchor": [
+            7,
+            11
+          ],
+          "visualInsets": {
+            "top": 0.2,
+            "right": 0.03,
+            "bottom": 0.13,
+            "left": 0.01
+          }
+        },
+        {
+          "file": "webm/vfx_rockhand_c.webm",
+          "weight": 5,
+          "behavior": "edge-pin-any",
+          "baselineRatio": 1.0,
+          "transition": "puff",
+          "returnToAnchor": [
+            8,
+            12
+          ],
+          "visualInsets": {
+            "top": 0.64,
+            "right": 0.26,
+            "bottom": 0.0,
+            "left": 0.26
+          }
+        },
+        {
+          "file": "webm/vfx_shotjuggle_c.webm",
+          "weight": 5,
+          "behavior": "edge-pin-bottom",
+          "baselineRatio": 1.0,
+          "transition": "puff",
+          "returnToAnchor": [
+            5,
+            8
+          ],
+          "visualInsets": {
+            "top": 0.06,
+            "right": 0.38,
+            "bottom": 0.0,
+            "left": 0.38
+          }
+        },
+        {
+          "file": "webm/cheer_nod_b.webm",
+          "weight": 1,
+          "postDrink": true,
+          "transition": "puff"
+        },
+        {
+          "file": "webm/idle_c_b2_fast.webm",
+          "weight": 1,
+          "postDrink": true,
+          "transition": "puff"
+        }
+      ]
+    },
+    "idleExtras": {
+      "A": [
+        {
+          "file": "webm/palm_anomaly_a.webm",
+          "loop": false,
+          "weight": 1
+        }
+      ],
+      "B": [
+        {
+          "file": "webm/taunt_b_v1.webm",
+          "loop": false
+        },
+        {
+          "file": "webm/taunt_b_v2.webm",
+          "loop": false
+        },
+        {
+          "file": "webm/taunt_b_v3.webm",
+          "loop": false
+        },
+        {
+          "file": "webm/taunt_b_v4.webm",
+          "loop": false
+        },
+        {
+          "file": "webm/idle_b_b1.webm",
+          "loop": false,
+          "transition": "puff"
+        }
+      ],
+      "C": [
+        {
+          "file": "webm/idle_c_anchor_v2.webm",
+          "loop": false,
+          "weight": 3
+        },
+        {
+          "file": "webm/taunt_c_v1.webm",
+          "loop": false,
+          "weight": 1
+        },
+        {
+          "file": "webm/taunt_c_v2.webm",
+          "loop": false,
+          "weight": 1,
+          "transition": "puff",
+          "visualInsets": {
+            "top": 0.16,
+            "right": 0.12,
+            "bottom": 0.02,
+            "left": 0.12
+          }
+        },
+        {
+          "file": "webm/poke_warn_c_v3.webm",
+          "loop": false,
+          "weight": 1,
+          "transition": "puff"
+        }
+      ]
+    },
+    "sleep": {
+      "start": [
+        "webm/sleep_start_a.webm"
+      ],
+      "loop": [
+        "webm/sleep_loop_a.webm"
+      ],
+      "end": [
+        "webm/sleep_end_a.webm"
+      ]
+    },
+    "move": {
+      "walkStartLeft": {
+        "file": "webm/turn_walk_start_l.webm",
+        "loop": false,
+        "visualInsets": {
+          "top": 0.18,
+          "right": 0.08,
+          "bottom": 0.1,
+          "left": 0.08
+        }
+      },
+      "walkLeft": {
+        "file": "webm/walk_left_a.webm",
+        "loop": true,
+        "visualInsets": {
+          "top": 0.18,
+          "right": 0.08,
+          "bottom": 0.1,
+          "left": 0.08
+        }
+      },
+      "walkStopLeft": {
+        "file": "webm/turn_walk_stop_l.webm",
+        "loop": false,
+        "visualInsets": {
+          "top": 0.18,
+          "right": 0.08,
+          "bottom": 0.1,
+          "left": 0.08
+        }
+      },
+      "walkStartRight": {
+        "file": "webm/turn_walk_start_r.webm",
+        "loop": false,
+        "visualInsets": {
+          "top": 0.18,
+          "right": 0.08,
+          "bottom": 0.1,
+          "left": 0.08
+        }
+      },
+      "walkRight": {
+        "file": "webm/walk_right_a.webm",
+        "loop": true,
+        "visualInsets": {
+          "top": 0.18,
+          "right": 0.08,
+          "bottom": 0.1,
+          "left": 0.08
+        }
+      },
+      "walkStopRight": {
+        "file": "webm/turn_walk_stop_r.webm",
+        "loop": false,
+        "visualInsets": {
+          "top": 0.18,
+          "right": 0.08,
+          "bottom": 0.1,
+          "left": 0.08
+        }
+      },
+      "walkStartLeft_B": {
+        "file": "webm/turn_walk_start_l_b.webm",
+        "loop": false,
+        "visualInsets": {
+          "top": 0.18,
+          "right": 0.08,
+          "bottom": 0.1,
+          "left": 0.08
+        }
+      },
+      "walkLeft_B": {
+        "file": "webm/walk_left_b.webm",
+        "loop": true,
+        "visualInsets": {
+          "top": 0.18,
+          "right": 0.08,
+          "bottom": 0.1,
+          "left": 0.08
+        }
+      },
+      "walkStopLeft_B": {
+        "file": "webm/turn_walk_stop_l_b.webm",
+        "loop": false,
+        "visualInsets": {
+          "top": 0.18,
+          "right": 0.08,
+          "bottom": 0.1,
+          "left": 0.08
+        }
+      },
+      "walkStartRight_B": {
+        "file": "webm/turn_walk_start_r_b.webm",
+        "loop": false,
+        "visualInsets": {
+          "top": 0.18,
+          "right": 0.08,
+          "bottom": 0.1,
+          "left": 0.08
+        }
+      },
+      "walkRight_B": {
+        "file": "webm/walk_right_b.webm",
+        "loop": true,
+        "visualInsets": {
+          "top": 0.18,
+          "right": 0.08,
+          "bottom": 0.1,
+          "left": 0.08
+        }
+      },
+      "walkStopRight_B": {
+        "file": "webm/turn_walk_stop_r_b.webm",
+        "loop": false,
+        "visualInsets": {
+          "top": 0.18,
+          "right": 0.08,
+          "bottom": 0.1,
+          "left": 0.08
+        }
+      },
+      "walkStartLeft_C": {
+        "file": "webm/turn_walk_start_l_c.webm",
+        "loop": false,
+        "visualInsets": {
+          "top": 0.18,
+          "right": 0.08,
+          "bottom": 0.1,
+          "left": 0.08
+        }
+      },
+      "walkLeft_C": {
+        "file": "webm/walk_left_c.webm",
+        "loop": true,
+        "visualInsets": {
+          "top": 0.18,
+          "right": 0.08,
+          "bottom": 0.1,
+          "left": 0.08
+        }
+      },
+      "walkStopLeft_C": {
+        "file": "webm/turn_walk_stop_l_c.webm",
+        "loop": false,
+        "visualInsets": {
+          "top": 0.18,
+          "right": 0.08,
+          "bottom": 0.1,
+          "left": 0.08
+        }
+      },
+      "walkStartRight_C": {
+        "file": "webm/turn_walk_start_r_c.webm",
+        "loop": false,
+        "visualInsets": {
+          "top": 0.18,
+          "right": 0.08,
+          "bottom": 0.1,
+          "left": 0.08
+        }
+      },
+      "walkRight_C": {
+        "file": "webm/walk_right_c.webm",
+        "loop": true,
+        "visualInsets": {
+          "top": 0.18,
+          "right": 0.08,
+          "bottom": 0.1,
+          "left": 0.08
+        }
+      },
+      "walkStopRight_C": {
+        "file": "webm/turn_walk_stop_r_c.webm",
+        "loop": false,
+        "visualInsets": {
+          "top": 0.18,
+          "right": 0.08,
+          "bottom": 0.1,
+          "left": 0.08
+        }
+      }
+    },
+    "drag": {
+      "lift_A": {
+        "file": "webm/drag_lift_v1.webm",
+        "loop": true,
+        "anchor": true
+      },
+      "liftExtras_A": [
+        {
+          "file": "webm/drag_lift_v2.webm",
+          "loop": false
+        },
+        {
+          "file": "webm/drag_lift_v3.webm",
+          "loop": false
+        }
+      ],
+      "lift_B": {
+        "file": "webm/drag_lift_v1.webm",
+        "loop": true,
+        "anchor": true
+      },
+      "liftExtras_B": [
+        {
+          "file": "webm/drag_lift_v2.webm",
+          "loop": false
+        },
+        {
+          "file": "webm/drag_lift_v3.webm",
+          "loop": false
+        }
+      ],
+      "lift_C": [
+        {
+          "file": "webm/drag_lift_c_v1.webm",
+          "loop": true
+        },
+        {
+          "file": "webm/drag_lift_c_v4.webm",
+          "loop": true
+        }
+      ],
+      "airFall_A": {
+        "file": "webm/air_fall_a_v1.webm",
+        "loop": true
+      },
+      "airFall_B": {
+        "file": "webm/air_fall_b_v4.webm",
+        "loop": true
+      },
+      "airFall_C": [
+        {
+          "file": "webm/air_fall_c_v3.webm",
+          "loop": true
+        },
+        {
+          "file": "webm/air_fall_c_v4.webm",
+          "loop": true
+        }
+      ],
+      "airFall_C_fast": {
+        "file": "webm/air_fall_c_v2.webm",
+        "loop": true
+      },
+      "throwLand_A": [
+        {
+          "file": "webm/throw_land_a_v1.webm",
+          "loop": false,
+          "visualInsets": {
+            "top": 0.16,
+            "right": 0.13,
+            "bottom": 0.1,
+            "left": 0.12
+          }
+        },
+        {
+          "file": "webm/throw_land_a_v3.webm",
+          "loop": false,
+          "visualInsets": {
+            "top": 0.19,
+            "right": 0.15,
+            "bottom": 0.1,
+            "left": 0.14
+          }
+        },
+        {
+          "file": "webm/throw_land_a_v4.webm",
+          "loop": false,
+          "visualInsets": {
+            "top": 0.16,
+            "right": 0.16,
+            "bottom": 0.1,
+            "left": 0.15
+          }
+        }
+      ],
+      "throwLand_B": [
+        {
+          "file": "webm/throw_land_b_v1.webm",
+          "loop": false,
+          "visualInsets": {
+            "top": 0.13,
+            "right": 0.12,
+            "bottom": 0.1,
+            "left": 0.04
+          }
+        },
+        {
+          "file": "webm/throw_land_b_v2.webm",
+          "loop": false,
+          "visualInsets": {
+            "top": 0.18,
+            "right": 0.16,
+            "bottom": 0.1,
+            "left": 0.13
+          }
+        },
+        {
+          "file": "webm/throw_land_b_v3.webm",
+          "loop": false,
+          "visualInsets": {
+            "top": 0.16,
+            "right": 0.1,
+            "bottom": 0.1,
+            "left": 0.12
+          }
+        },
+        {
+          "file": "webm/throw_land_b_v4.webm",
+          "loop": false,
+          "visualInsets": {
+            "top": 0.14,
+            "right": 0.06,
+            "bottom": 0.1,
+            "left": 0.03
+          }
+        }
+      ],
+      "throwLand_C": [
+        {
+          "file": "webm/throw_land_c_v1.webm",
+          "loop": false,
+          "visualInsets": {
+            "top": 0.17,
+            "right": 0.07,
+            "bottom": 0.1,
+            "left": 0.07
+          }
+        },
+        {
+          "file": "webm/throw_land_c_v2.webm",
+          "loop": false,
+          "visualInsets": {
+            "top": 0.18,
+            "right": 0.15,
+            "bottom": 0.1,
+            "left": 0.15
+          }
+        },
+        {
+          "file": "webm/throw_land_c_v4.webm",
+          "loop": false,
+          "visualInsets": {
+            "top": 0.15,
+            "right": 0.16,
+            "bottom": 0.1,
+            "left": 0.14
+          }
+        }
+      ]
+    },
+    "edgePeek": {
+      "left_v1_idle": {
+        "file": "webm/edgepeek_left_v1_idle.webm",
+        "loop": true,
+        "nativeEdge": true,
+        "visualInsets": {
+          "top": 0.19,
+          "right": 0.16,
+          "bottom": 0.1,
+          "left": 0
+        }
+      },
+      "left_v1": {
+        "file": "webm/edgepeek_left_v1.webm",
+        "loop": false,
+        "nativeEdge": true,
+        "visualInsets": {
+          "top": 0.19,
+          "right": 0.16,
+          "bottom": 0.1,
+          "left": 0
+        }
+      },
+      "left_v4_idle": {
+        "file": "webm/edgepeek_left_v4_idle.webm",
+        "loop": true,
+        "nativeEdge": true,
+        "visualInsets": {
+          "top": 0.19,
+          "right": 0.16,
+          "bottom": 0.1,
+          "left": 0
+        }
+      },
+      "left_v4": {
+        "file": "webm/edgepeek_left_v4.webm",
+        "loop": false,
+        "nativeEdge": true,
+        "visualInsets": {
+          "top": 0.19,
+          "right": 0.16,
+          "bottom": 0.1,
+          "left": 0
+        }
+      },
+      "right_v1_idle": {
+        "file": "webm/edgepeek_right_v1_idle.webm",
+        "loop": true,
+        "nativeEdge": true,
+        "visualInsets": {
+          "top": 0.19,
+          "right": 0,
+          "bottom": 0.1,
+          "left": 0.16
+        }
+      },
+      "right_v1": {
+        "file": "webm/edgepeek_right_v1.webm",
+        "loop": false,
+        "nativeEdge": true,
+        "visualInsets": {
+          "top": 0.19,
+          "right": 0,
+          "bottom": 0.1,
+          "left": 0.16
+        }
+      },
+      "right_v4_idle": {
+        "file": "webm/edgepeek_right_v4_idle.webm",
+        "loop": true,
+        "nativeEdge": true,
+        "visualInsets": {
+          "top": 0.19,
+          "right": 0,
+          "bottom": 0.1,
+          "left": 0.16
+        }
+      },
+      "right_v4": {
+        "file": "webm/edgepeek_right_v4.webm",
+        "loop": false,
+        "nativeEdge": true,
+        "visualInsets": {
+          "top": 0.19,
+          "right": 0,
+          "bottom": 0.1,
+          "left": 0.16
+        }
+      }
+    },
+    "actions": {
+      "drink_A": {
+        "file": "webm/drink_a.webm",
+        "loop": false,
+        "visualInsets": {
+          "top": 0.03,
+          "right": 0.01,
+          "bottom": 0.09,
+          "left": 0.01
+        }
+      },
+      "drink_A_mild": {
+        "file": "webm/drink_a_mild.webm",
+        "loop": false
+      },
+      "drink_A_high": {
+        "file": "webm/drink_a.webm",
+        "loop": false,
+        "visualInsets": {
+          "top": 0.03,
+          "right": 0.01,
+          "bottom": 0.09,
+          "left": 0.01
+        }
+      },
+      "drink_B_mild": {
+        "file": "webm/drink_b_mild.webm",
+        "loop": false
+      },
+      "drink_B_high": {
+        "file": "webm/drink_b_high.webm",
+        "loop": false,
+        "visualInsets": {
+          "top": 0.09,
+          "right": 0.06,
+          "bottom": 0.05,
+          "left": 0.05
+        }
+      },
+      "drink_B": {
+        "file": "webm/drink_b_high.webm",
+        "loop": false,
+        "visualInsets": {
+          "top": 0.09,
+          "right": 0.06,
+          "bottom": 0.05,
+          "left": 0.05
+        }
+      },
+      "drink_C_mild": {
+        "file": "webm/drink_c_mild.webm",
+        "loop": false
+      },
+      "drink_C_high": {
+        "file": "webm/drink_c_high.webm",
+        "loop": false,
+        "skipPostDrink": true,
+        "visualInsets": {
+          "top": 0.07,
+          "right": 0.04,
+          "bottom": 0.02,
+          "left": 0.03
+        }
+      },
+      "drink_C": {
+        "file": "webm/drink_c_high.webm",
+        "loop": false,
+        "skipPostDrink": true,
+        "visualInsets": {
+          "top": 0.07,
+          "right": 0.04,
+          "bottom": 0.02,
+          "left": 0.03
+        }
+      },
+      "cheers_A": {
+        "file": "webm/cheers_a.webm",
+        "loop": false
+      },
+      "cheers_B": {
+        "file": "webm/cheers_b.webm",
+        "loop": false
+      },
+      "cheers_C": [
+        {
+          "file": "webm/cheers_c_01.webm",
+          "loop": false
+        },
+        {
+          "file": "webm/cheers_c_02.webm",
+          "loop": false,
+          "visualInsets": {
+            "top": 0.12,
+            "right": 0.13,
+            "bottom": 0.1,
+            "left": 0.13
+          }
+        }
+      ],
+      "puke": [
+        {
+          "file": "webm/puke_hold_c.webm",
+          "loop": false,
+          "weight": 2,
+          "sequence": "puke-teleport"
+        },
+        {
+          "file": "webm/puke_black_c.webm",
+          "loop": false,
+          "weight": 1,
+          "transition": "puff"
+        },
+        {
+          "file": "webm/puke_slide_c.webm",
+          "loop": false,
+          "weight": 1,
+          "visualInsets": {
+            "top": 0.18,
+            "right": 0.13,
+            "bottom": 0.1,
+            "left": 0.13
+          }
+        }
+      ],
+      "puke_return_C": [
+        {
+          "file": "webm/puke_return_c_v1.webm",
+          "loop": false
+        },
+        {
+          "file": "webm/puke_return_c_v3.webm",
+          "loop": false,
+          "visualInsets": {
+            "top": 0.16,
+            "right": 0.14,
+            "bottom": 0.1,
+            "left": 0.11
+          }
+        }
+      ],
+      "poke_A": [
+        {
+          "file": "webm/headpat_a_v3.webm",
+          "loop": false
+        },
+        {
+          "file": "webm/headpat_a_v4.webm",
+          "loop": false
+        }
+      ],
+      "poke_B": [
+        {
+          "file": "webm/headpat_b_v3.webm",
+          "loop": false
+        },
+        {
+          "file": "webm/headpat_b_v4.webm",
+          "loop": false
+        }
+      ],
+      "poke_C": [
+        {
+          "file": "webm/headpat_c_v3.webm",
+          "loop": false
+        }
+      ],
+      "vfx_stage_puff": {
+        "file": "webm/vfx_alcohol_puff.webm",
+        "loop": false
+      },
+      "focusIdle": {
+        "file": "webm/focus_a_v1.webm",
+        "loop": true,
+        "anchor": true
+      },
+      "focusExtras": [
+        {
+          "file": "webm/focus_a_v2.webm",
+          "loop": false
+        },
+        {
+          "file": "webm/focus_a_v3.webm",
+          "loop": false
+        },
+        {
+          "file": "webm/focus_a_v4.webm",
+          "loop": true
+        }
+      ],
+      "headpat_A_head": [
+        {
+          "file": "webm/headpat_a_v1.webm",
+          "loop": false,
+          "weight": 1,
+          "visualInsets": {
+            "top": 0.14,
+            "right": 0.14,
+            "bottom": 0.09,
+            "left": 0.13
+          }
+        },
+        {
+          "file": "webm/headpat_a_v3.webm",
+          "loop": false,
+          "weight": 1
+        },
+        {
+          "file": "webm/headpat_a_v4.webm",
+          "loop": false,
+          "weight": 1
+        }
+      ],
+      "headpat_A_ears": {
+        "file": "webm/headpat_a_v2.webm",
+        "loop": false
+      },
+      "fluster_A_horns": {
+        "file": "webm/fluster_a_horns.webm",
+        "loop": false,
+        "visualInsets": {
+          "top": 0.14,
+          "right": 0.17,
+          "bottom": 0.09,
+          "left": 0.17
+        }
+      },
+      "fluster_A_face": {
+        "file": "webm/fluster_a_face.webm",
+        "loop": false
+      },
+      "fluster_A_tail": {
+        "file": "webm/fluster_a_tail.webm",
+        "loop": false,
+        "visualInsets": {
+          "top": 0.12,
+          "right": 0.18,
+          "bottom": 0.09,
+          "left": 0.17
+        }
+      },
+      "fluster_A_confess": {
+        "file": "webm/fluster_a_confess.webm",
+        "loop": false
+      },
+      "pokeWarn_A": [
+        {
+          "file": "webm/poke_warn_a_v1.webm",
+          "loop": false
+        },
+        {
+          "file": "webm/poke_warn_a_v3.webm",
+          "loop": false
+        },
+        {
+          "file": "webm/poke_warn_a_v4.webm",
+          "loop": false
+        }
+      ],
+      "taunt_A": [
+        {
+          "file": "webm/taunt_a_v1.webm",
+          "loop": false
+        },
+        {
+          "file": "webm/taunt_a_v2.webm",
+          "loop": false
+        },
+        {
+          "file": "webm/taunt_a_v3.webm",
+          "loop": false
+        },
+        {
+          "file": "webm/taunt_a_v4.webm",
+          "loop": false
+        }
+      ],
+      "yes_A": {
+        "file": "webm/yes_a.webm",
+        "loop": false,
+        "visualInsets": {
+          "top": 0.14,
+          "right": 0.16,
+          "bottom": 0.09,
+          "left": 0.16
+        }
+      },
+      "suggest_A": {
+        "file": "webm/suggest_a.webm",
+        "loop": false,
+        "visualInsets": {
+          "top": 0.14,
+          "right": 0.16,
+          "bottom": 0.09,
+          "left": 0.16
+        }
+      },
+      "cheer_nod_A": {
+        "file": "webm/cheer_nod_a.webm",
+        "loop": false,
+        "visualInsets": {
+          "top": 0.18,
+          "right": 0.13,
+          "bottom": 0.09,
+          "left": 0.12
+        }
+      },
+      "cheer_nod_A_in": {
+        "file": "webm/cheer_nod_a_in.webm",
+        "loop": false,
+        "visualInsets": {
+          "top": 0.18,
+          "right": 0.13,
+          "bottom": 0.09,
+          "left": 0.12
+        }
+      },
+      "cheer_nod_A_out": {
+        "file": "webm/cheer_nod_a_out.webm",
+        "loop": false,
+        "visualInsets": {
+          "top": 0.18,
+          "right": 0.13,
+          "bottom": 0.09,
+          "left": 0.12
+        }
+      },
+      "headpat_B_head": [
+        {
+          "file": "webm/headpat_b_v1.webm",
+          "loop": false,
+          "weight": 1,
+          "visualInsets": {
+            "top": 0.0,
+            "right": 0.19,
+            "bottom": 0.1,
+            "left": 0.19
+          }
+        },
+        {
+          "file": "webm/headpat_b_v3.webm",
+          "loop": false,
+          "weight": 1
+        },
+        {
+          "file": "webm/headpat_b_v4.webm",
+          "loop": false,
+          "weight": 1
+        }
+      ],
+      "headpat_B_ears": {
+        "file": "webm/headpat_b_v2.webm",
+        "loop": false
+      },
+      "fluster_B_horns": {
+        "file": "webm/fluster_b_horns.webm",
+        "loop": false
+      },
+      "fluster_B_face": {
+        "file": "webm/fluster_b_face.webm",
+        "loop": false
+      },
+      "fluster_B_tail": {
+        "file": "webm/fluster_b_tail.webm",
+        "loop": false,
+        "visualInsets": {
+          "top": 0.19,
+          "right": 0.14,
+          "bottom": 0.1,
+          "left": 0.1
+        }
+      },
+      "fluster_B_confess": {
+        "file": "webm/fluster_b_confess.webm",
+        "loop": false
+      },
+      "pokeWarn_B": [
+        {
+          "file": "webm/poke_warn_b_v1.webm",
+          "loop": false
+        },
+        {
+          "file": "webm/poke_warn_b_v2.webm",
+          "loop": false
+        },
+        {
+          "file": "webm/poke_warn_b_v4.webm",
+          "loop": false
+        }
+      ],
+      "taunt_B": [
+        {
+          "file": "webm/taunt_b_v1.webm",
+          "loop": false
+        },
+        {
+          "file": "webm/taunt_b_v2.webm",
+          "loop": false
+        },
+        {
+          "file": "webm/taunt_b_v3.webm",
+          "loop": false
+        },
+        {
+          "file": "webm/taunt_b_v4.webm",
+          "loop": false
+        }
+      ],
+      "yes_B": {
+        "file": "webm/yes_b.webm",
+        "loop": false
+      },
+      "suggest_B": {
+        "file": "webm/suggest_b.webm",
+        "loop": false
+      },
+      "cheer_nod_B": {
+        "file": "webm/cheer_nod_b.webm",
+        "loop": true,
+        "intro": "cheer_nod_B_in",
+        "outro": "cheer_nod_B_out",
+        "returnToAnchor": [
+          8,
+          12
+        ]
+      },
+      "cheer_nod_B_in": {
+        "file": "webm/cheer_nod_b_in.webm",
+        "loop": false
+      },
+      "cheer_nod_B_out": {
+        "file": "webm/cheer_nod_b_out.webm",
+        "loop": false
+      },
+      "headpat_C_head": [
+        {
+          "file": "webm/headpat_c_v1.webm",
+          "loop": false,
+          "weight": 1,
+          "transition": "puff",
+          "visualInsets": {
+            "top": 0.06,
+            "right": 0.16,
+            "bottom": 0.1,
+            "left": 0.16
+          }
+        },
+        {
+          "file": "webm/headpat_c_v3.webm",
+          "loop": false,
+          "weight": 1
+        },
+        {
+          "file": "webm/headpat_c_v4.webm",
+          "loop": false,
+          "weight": 1
+        }
+      ],
+      "headpat_C_ears": {
+        "file": "webm/headpat_c_v2.webm",
+        "loop": false
+      },
+      "fluster_C_horns": {
+        "file": "webm/fluster_c_horns.webm",
+        "loop": false
+      },
+      "fluster_C_face": {
+        "file": "webm/fluster_c_face.webm",
+        "loop": false
+      },
+      "fluster_C_tail": {
+        "file": "webm/fluster_c_tail.webm",
+        "loop": false
+      },
+      "fluster_C_confess": {
+        "file": "webm/fluster_c_confess.webm",
+        "loop": false,
+        "transition": "puff",
+        "visualInsets": {
+          "top": 0.17,
+          "right": 0.12,
+          "bottom": 0.06,
+          "left": 0.16
+        }
+      },
+      "pokeWarn_C": [
+        {
+          "file": "webm/poke_warn_c_v1.webm",
+          "loop": false
+        },
+        {
+          "file": "webm/poke_warn_c_v4.webm",
+          "loop": false
+        }
+      ],
+      "taunt_C": [
+        {
+          "file": "webm/taunt_c_v4.webm",
+          "loop": false,
+          "weight": 4
+        },
+        {
+          "file": "webm/taunt_c_v1.webm",
+          "loop": false,
+          "weight": 1
+        },
+        {
+          "file": "webm/taunt_c_v2.webm",
+          "loop": false,
+          "weight": 1,
+          "transition": "puff",
+          "visualInsets": {
+            "top": 0.16,
+            "right": 0.12,
+            "bottom": 0.02,
+            "left": 0.12
+          }
+        }
+      ],
+      "yes_C": {
+        "file": "webm/yes_c.webm",
+        "loop": false
+      },
+      "suggest_C": {
+        "file": "webm/suggest_c.webm",
+        "loop": false
+      },
+      "shotjuggle_C": {
+        "file": "webm/vfx_shotjuggle_c.webm",
+        "loop": true,
+        "behavior": "edge-pin-bottom",
+        "baselineRatio": 1.0,
+        "transition": "puff",
+        "returnToAnchor": [
+          5,
+          8
+        ],
+        "visualInsets": {
+          "top": 0.06,
+          "right": 0.38,
+          "bottom": 0.0,
+          "left": 0.38
+        }
+      },
+      "bow": {
+        "file": "webm/bow_a.webm",
+        "loop": false
+      },
+      "victory_B_claw": {
+        "file": "webm/victory_b_claw.webm",
+        "loop": false,
+        "visualInsets": {
+          "top": 0.19,
+          "right": 0.06,
+          "bottom": 0.1,
+          "left": 0.11
+        }
+      },
+      "shuffle_B": [
+        {
+          "file": "webm/shuffle_b_v1.webm",
+          "loop": false
+        },
+        {
+          "file": "webm/shuffle_b_v2.webm",
+          "loop": false
+        },
+        {
+          "file": "webm/shuffle_b_v3.webm",
+          "loop": false,
+          "visualInsets": {
+            "top": 0.15,
+            "right": 0.16,
+            "bottom": 0.1,
+            "left": 0.16
+          }
+        }
+      ],
+      "palm_anomaly_A": {
+        "file": "webm/palm_anomaly_a.webm",
+        "loop": false
+      },
+      "sheep_daze": {
+        "file": "webm/sheep_daze.webm",
+        "loop": false,
+        "transition": "puff"
+      }
+    },
+    "vfx": {
+      "stagePuff": {
+        "file": "webm/vfx_alcohol_puff.webm",
+        "loop": false
+      }
+    },
+    "agentStatus": {
+      "thinking": "bow",
+      "working": "cheers_A",
+      "done": "yes_A",
+      "error": "puke"
+    }
+  },
+  "actionCodes": {
+    "webm/idle_a_fast4f.webm": {
+      "code": "I01",
+      "tag": "清醒眨眼"
+    },
+    "webm/idle_a_gentle6f.webm": {
+      "code": "I02",
+      "tag": "清醒轻晃"
+    },
+    "webm/idle_b_anchor_v1.webm": {
+      "code": "I03",
+      "tag": "微醺待1"
+    },
+    "webm/idle_b_anchor_v2.webm": {
+      "code": "I04",
+      "tag": "微醺待2"
+    },
+    "webm/idle_b_anchor_v3.webm": {
+      "code": "I05",
+      "tag": "微醺待3"
+    },
+    "webm/idle_b_b1.webm": {
+      "code": "I06",
+      "tag": "微醺弹耳"
+    },
+    "webm/idle_b_b2.webm": {
+      "code": "I07",
+      "tag": "微醺举拳"
+    },
+    "webm/idle_c_anchor_v3.webm": {
+      "code": "I08",
+      "tag": "烂醉待3"
+    },
+    "webm/idle_c_anchor_v1.webm": {
+      "code": "I09",
+      "tag": "烂醉待1"
+    },
+    "webm/idle_c_anchor_v2.webm": {
+      "code": "I10",
+      "tag": "烂醉待2"
+    },
+    "webm/idle_c_c01.webm": {
+      "code": "I11",
+      "tag": "烂醉爬壁"
+    },
+    "webm/idle_c_c03.webm": {
+      "code": "I12",
+      "tag": "烂醉蚊香"
+    },
+    "webm/idle_c_c07.webm": {
+      "code": "I13",
+      "tag": "烂醉碰碰"
+    },
+    "webm/drunk_sway_c.webm": {
+      "code": "I14",
+      "tag": "烂醉摇摆"
+    },
+    "webm/idle_c_b2_fast.webm": {
+      "code": "I15",
+      "tag": "烂醉举拳"
+    },
+    "webm/walk_left_a.webm": {
+      "code": "W01",
+      "tag": "左走"
+    },
+    "webm/walk_right_a.webm": {
+      "code": "W02",
+      "tag": "右走"
+    },
+    "webm/turn_walk_start_l.webm": {
+      "code": "W03",
+      "tag": "左起步"
+    },
+    "webm/turn_walk_stop_l.webm": {
+      "code": "W04",
+      "tag": "左刹停"
+    },
+    "webm/turn_walk_start_r.webm": {
+      "code": "W05",
+      "tag": "右起步"
+    },
+    "webm/turn_walk_stop_r.webm": {
+      "code": "W06",
+      "tag": "右刹停"
+    },
+    "webm/walk_left_b.webm": {
+      "code": "W07",
+      "tag": "微醺左走"
+    },
+    "webm/walk_right_b.webm": {
+      "code": "W08",
+      "tag": "微醺右走"
+    },
+    "webm/turn_walk_start_l_b.webm": {
+      "code": "W09",
+      "tag": "微醺左起"
+    },
+    "webm/turn_walk_stop_l_b.webm": {
+      "code": "W10",
+      "tag": "微醺左停"
+    },
+    "webm/turn_walk_start_r_b.webm": {
+      "code": "W11",
+      "tag": "微醺右起"
+    },
+    "webm/turn_walk_stop_r_b.webm": {
+      "code": "W12",
+      "tag": "微醺右停"
+    },
+    "webm/walk_left_c.webm": {
+      "code": "W13",
+      "tag": "烂醉左走"
+    },
+    "webm/walk_right_c.webm": {
+      "code": "W14",
+      "tag": "烂醉右走"
+    },
+    "webm/turn_walk_start_l_c.webm": {
+      "code": "W15",
+      "tag": "烂醉左起"
+    },
+    "webm/turn_walk_stop_l_c.webm": {
+      "code": "W16",
+      "tag": "烂醉左停"
+    },
+    "webm/turn_walk_start_r_c.webm": {
+      "code": "W17",
+      "tag": "烂醉右起"
+    },
+    "webm/turn_walk_stop_r_c.webm": {
+      "code": "W18",
+      "tag": "烂醉右停"
+    },
+    "webm/sleep_start_a.webm": {
+      "code": "S01",
+      "tag": "入睡"
+    },
+    "webm/sleep_loop_a.webm": {
+      "code": "S02",
+      "tag": "趴睡"
+    },
+    "webm/sleep_end_a.webm": {
+      "code": "S03",
+      "tag": "醒来"
+    },
+    "webm/drag_lift_v1.webm": {
+      "code": "D01",
+      "tag": "拎起1"
+    },
+    "webm/drag_lift_v2.webm": {
+      "code": "D02",
+      "tag": "拎起2"
+    },
+    "webm/drag_lift_v3.webm": {
+      "code": "D03",
+      "tag": "拎起3"
+    },
+    "webm/drag_lift_c_v1.webm": {
+      "code": "D04",
+      "tag": "拎起C1"
+    },
+    "webm/drag_lift_c_v4.webm": {
+      "code": "D05",
+      "tag": "拎起C4"
+    },
+    "webm/air_fall_a_v1.webm": {
+      "code": "D06",
+      "tag": "坠落A"
+    },
+    "webm/air_fall_b_v4.webm": {
+      "code": "D07",
+      "tag": "坠落B"
+    },
+    "webm/air_fall_c_v3.webm": {
+      "code": "D08",
+      "tag": "坠落C3"
+    },
+    "webm/air_fall_c_v4.webm": {
+      "code": "D09",
+      "tag": "坠落C4"
+    },
+    "webm/air_fall_c_v2.webm": {
+      "code": "D10",
+      "tag": "斜抛C2"
+    },
+    "webm/throw_land_a_v1.webm": {
+      "code": "D11",
+      "tag": "落地A1"
+    },
+    "webm/throw_land_a_v3.webm": {
+      "code": "D12",
+      "tag": "落地A3"
+    },
+    "webm/throw_land_a_v4.webm": {
+      "code": "D13",
+      "tag": "落地A4"
+    },
+    "webm/throw_land_b_v1.webm": {
+      "code": "D14",
+      "tag": "落地B1"
+    },
+    "webm/throw_land_b_v2.webm": {
+      "code": "D15",
+      "tag": "落地B2"
+    },
+    "webm/throw_land_b_v3.webm": {
+      "code": "D16",
+      "tag": "落地B3"
+    },
+    "webm/throw_land_b_v4.webm": {
+      "code": "D17",
+      "tag": "落地B4"
+    },
+    "webm/throw_land_c_v1.webm": {
+      "code": "D18",
+      "tag": "落地C1"
+    },
+    "webm/throw_land_c_v2.webm": {
+      "code": "D19",
+      "tag": "落地C2"
+    },
+    "webm/throw_land_c_v4.webm": {
+      "code": "D20",
+      "tag": "落地C4"
+    },
+    "webm/edgepeek_left_v1_idle.webm": {
+      "code": "E01",
+      "tag": "左偷窥1待"
+    },
+    "webm/edgepeek_left_v1.webm": {
+      "code": "E02",
+      "tag": "左偷窥1"
+    },
+    "webm/edgepeek_left_v4_idle.webm": {
+      "code": "E03",
+      "tag": "左偷窥4待"
+    },
+    "webm/edgepeek_left_v4.webm": {
+      "code": "E04",
+      "tag": "左偷窥4"
+    },
+    "webm/edgepeek_right_v1_idle.webm": {
+      "code": "E05",
+      "tag": "右偷窥1待"
+    },
+    "webm/edgepeek_right_v1.webm": {
+      "code": "E06",
+      "tag": "右偷窥1"
+    },
+    "webm/edgepeek_right_v4_idle.webm": {
+      "code": "E07",
+      "tag": "右偷窥4待"
+    },
+    "webm/edgepeek_right_v4.webm": {
+      "code": "E08",
+      "tag": "右偷窥4"
+    },
+    "webm/drink_a.webm": {
+      "code": "K01",
+      "tag": "喝A高"
+    },
+    "webm/drink_a_mild.webm": {
+      "code": "K02",
+      "tag": "喝A低"
+    },
+    "webm/drink_b_mild.webm": {
+      "code": "K03",
+      "tag": "喝B低"
+    },
+    "webm/drink_b_high.webm": {
+      "code": "K04",
+      "tag": "喝B高"
+    },
+    "webm/drink_c_mild.webm": {
+      "code": "K05",
+      "tag": "喝C低"
+    },
+    "webm/drink_c_high.webm": {
+      "code": "K06",
+      "tag": "喝C高"
+    },
+    "webm/cheers_a.webm": {
+      "code": "K07",
+      "tag": "干杯A"
+    },
+    "webm/cheers_b.webm": {
+      "code": "K08",
+      "tag": "干杯B"
+    },
+    "webm/cheers_c_01.webm": {
+      "code": "K09",
+      "tag": "干杯C1"
+    },
+    "webm/cheers_c_02.webm": {
+      "code": "K10",
+      "tag": "干杯C2"
+    },
+    "webm/puke_hold_c.webm": {
+      "code": "K11",
+      "tag": "爆吐憋"
+    },
+    "webm/puke_black_c.webm": {
+      "code": "K12",
+      "tag": "爆吐黑"
+    },
+    "webm/puke_slide_c.webm": {
+      "code": "K13",
+      "tag": "爆吐滑"
+    },
+    "webm/puke_return_c_v1.webm": {
+      "code": "K14",
+      "tag": "吐回场1"
+    },
+    "webm/puke_return_c_v3.webm": {
+      "code": "K15",
+      "tag": "吐回场3"
+    },
+    "webm/puke_return_c_v4.webm": {
+      "code": "K16",
+      "tag": "吐回场4"
+    },
+    "webm/headpat_a_v1.webm": {
+      "code": "H01",
+      "tag": "摸头A1"
+    },
+    "webm/headpat_a_v2.webm": {
+      "code": "H02",
+      "tag": "戳耳A"
+    },
+    "webm/headpat_a_v3.webm": {
+      "code": "H03",
+      "tag": "摸头A3"
+    },
+    "webm/headpat_a_v4.webm": {
+      "code": "H04",
+      "tag": "摸头A4"
+    },
+    "webm/headpat_b_v1.webm": {
+      "code": "H05",
+      "tag": "摸头B1"
+    },
+    "webm/headpat_b_v2.webm": {
+      "code": "H06",
+      "tag": "戳耳B"
+    },
+    "webm/headpat_b_v3.webm": {
+      "code": "H07",
+      "tag": "摸头B3"
+    },
+    "webm/headpat_b_v4.webm": {
+      "code": "H08",
+      "tag": "摸头B4"
+    },
+    "webm/headpat_c_v1.webm": {
+      "code": "H09",
+      "tag": "摸头C1"
+    },
+    "webm/headpat_c_v2.webm": {
+      "code": "H10",
+      "tag": "戳耳C"
+    },
+    "webm/headpat_c_v3.webm": {
+      "code": "H11",
+      "tag": "摸头C3"
+    },
+    "webm/headpat_c_v4.webm": {
+      "code": "H12",
+      "tag": "半推半就摸头"
+    },
+    "webm/fluster_a_horns.webm": {
+      "code": "F01",
+      "tag": "碰角A"
+    },
+    "webm/fluster_a_face.webm": {
+      "code": "F02",
+      "tag": "戳脸A"
+    },
+    "webm/fluster_a_tail.webm": {
+      "code": "F03",
+      "tag": "碰尾A"
+    },
+    "webm/fluster_a_confess.webm": {
+      "code": "F04",
+      "tag": "告白A"
+    },
+    "webm/fluster_b_horns.webm": {
+      "code": "F05",
+      "tag": "碰角B"
+    },
+    "webm/fluster_b_face.webm": {
+      "code": "F06",
+      "tag": "戳脸B"
+    },
+    "webm/fluster_b_tail.webm": {
+      "code": "F07",
+      "tag": "碰尾B"
+    },
+    "webm/fluster_b_confess.webm": {
+      "code": "F08",
+      "tag": "告白B"
+    },
+    "webm/fluster_c_horns.webm": {
+      "code": "F09",
+      "tag": "碰角C"
+    },
+    "webm/fluster_c_face.webm": {
+      "code": "F10",
+      "tag": "戳脸C"
+    },
+    "webm/fluster_c_tail.webm": {
+      "code": "F11",
+      "tag": "碰尾C"
+    },
+    "webm/fluster_c_confess.webm": {
+      "code": "F12",
+      "tag": "告白C"
+    },
+    "webm/poke_b1_bounce.webm": {
+      "code": "P01",
+      "tag": "戳弹"
+    },
+    "webm/poke_warn_a_v1.webm": {
+      "code": "P02",
+      "tag": "抗议A1"
+    },
+    "webm/poke_warn_a_v3.webm": {
+      "code": "P03",
+      "tag": "抗议A3"
+    },
+    "webm/poke_warn_a_v4.webm": {
+      "code": "P04",
+      "tag": "抗议A4"
+    },
+    "webm/poke_warn_b_v1.webm": {
+      "code": "P05",
+      "tag": "抗议B1"
+    },
+    "webm/poke_warn_b_v2.webm": {
+      "code": "P06",
+      "tag": "抗议B2"
+    },
+    "webm/poke_warn_b_v4.webm": {
+      "code": "P07",
+      "tag": "抗议B4"
+    },
+    "webm/poke_warn_c_v1.webm": {
+      "code": "P08",
+      "tag": "抗议C1"
+    },
+    "webm/poke_warn_c_v3.webm": {
+      "code": "P09",
+      "tag": "迷糊学猫"
+    },
+    "webm/poke_warn_c_v4.webm": {
+      "code": "P10",
+      "tag": "抗议C4"
+    },
+    "webm/taunt_a_v1.webm": {
+      "code": "P11",
+      "tag": "挑衅A1"
+    },
+    "webm/taunt_a_v2.webm": {
+      "code": "P12",
+      "tag": "挑衅A2"
+    },
+    "webm/taunt_a_v3.webm": {
+      "code": "P13",
+      "tag": "挑衅A3"
+    },
+    "webm/taunt_a_v4.webm": {
+      "code": "P14",
+      "tag": "挑衅A4"
+    },
+    "webm/taunt_b_v1.webm": {
+      "code": "P15",
+      "tag": "挑衅B1"
+    },
+    "webm/taunt_b_v2.webm": {
+      "code": "P16",
+      "tag": "挑衅B2"
+    },
+    "webm/taunt_b_v3.webm": {
+      "code": "P17",
+      "tag": "挑衅B3"
+    },
+    "webm/taunt_b_v4.webm": {
+      "code": "P18",
+      "tag": "挑衅B4"
+    },
+    "webm/taunt_c_v1.webm": {
+      "code": "P19",
+      "tag": "醉萌招手"
+    },
+    "webm/taunt_c_v2.webm": {
+      "code": "P20",
+      "tag": "醉笑摇臂"
+    },
+    "webm/taunt_c_v4.webm": {
+      "code": "P21",
+      "tag": "挑衅C4"
+    },
+    "webm/focus_a_v1.webm": {
+      "code": "T01",
+      "tag": "专注1"
+    },
+    "webm/focus_a_v2.webm": {
+      "code": "T02",
+      "tag": "专注2"
+    },
+    "webm/focus_a_v3.webm": {
+      "code": "T03",
+      "tag": "专注3"
+    },
+    "webm/focus_a_v4.webm": {
+      "code": "T04",
+      "tag": "专注4"
+    },
+    "webm/bow_a.webm": {
+      "code": "T05",
+      "tag": "鞠躬"
+    },
+    "webm/yes_a.webm": {
+      "code": "T06",
+      "tag": "双指A"
+    },
+    "webm/yes_b.webm": {
+      "code": "T07",
+      "tag": "双指B"
+    },
+    "webm/yes_c.webm": {
+      "code": "T08",
+      "tag": "双指C"
+    },
+    "webm/suggest_a.webm": {
+      "code": "T09",
+      "tag": "提议A"
+    },
+    "webm/suggest_b.webm": {
+      "code": "T10",
+      "tag": "提议B"
+    },
+    "webm/suggest_c.webm": {
+      "code": "T11",
+      "tag": "提议C"
+    },
+    "webm/cheer_nod_a.webm": {
+      "code": "T12",
+      "tag": "点头A"
+    },
+    "webm/cheer_nod_b.webm": {
+      "code": "T13",
+      "tag": "点头B"
+    },
+    "webm/victory_b_claw.webm": {
+      "code": "T14",
+      "tag": "微醺胜利"
+    },
+    "webm/shuffle_b_v1.webm": {
+      "code": "T15",
+      "tag": "洗牌1"
+    },
+    "webm/shuffle_b_v2.webm": {
+      "code": "T16",
+      "tag": "洗牌2"
+    },
+    "webm/shuffle_b_v3.webm": {
+      "code": "T17",
+      "tag": "洗牌3"
+    },
+    "webm/palm_anomaly_a.webm": {
+      "code": "T18",
+      "tag": "掌眼彩蛋"
+    },
+    "webm/sheep_daze.webm": {
+      "code": "T19",
+      "tag": "绵羊发呆"
+    },
+    "webm/cheer_nod_a_in.webm": {
+      "code": "T20",
+      "tag": "点头A入"
+    },
+    "webm/cheer_nod_a_out.webm": {
+      "code": "T21",
+      "tag": "点头A出"
+    },
+    "webm/idle_b_b1_in.webm": {
+      "code": "T22",
+      "tag": "弹耳B入"
+    },
+    "webm/idle_b_b1_out.webm": {
+      "code": "T23",
+      "tag": "弹耳B出"
+    },
+    "webm/idle_b_b2_in.webm": {
+      "code": "T24",
+      "tag": "举拳B入"
+    },
+    "webm/idle_b_b2_out.webm": {
+      "code": "T25",
+      "tag": "举拳B出"
+    },
+    "webm/cheer_nod_b_in.webm": {
+      "code": "T26",
+      "tag": "点头B入"
+    },
+    "webm/cheer_nod_b_out.webm": {
+      "code": "T27",
+      "tag": "点头B出"
+    },
+    "webm/vfx_alcohol_puff.webm": {
+      "code": "V01",
+      "tag": "酒雾云"
+    },
+    "webm/vfx_shadow_c.webm": {
+      "code": "V02",
+      "tag": "烂醉黑影"
+    },
+    "webm/vfx_rockhand_c.webm": {
+      "code": "V03",
+      "tag": "摇滚手"
+    },
+    "webm/vfx_shotjuggle_c.webm": {
+      "code": "V04",
+      "tag": "抛杯"
+    }
+  },
+  "drinks": [
+    {
+      "id": "water",
+      "romanceLineIndices": [
+        0
+      ],
+      "name": "水",
+      "delta": -20,
+      "lines": [
+        "亲爱的，端杯白水就想打发酒之恶魔？……好吧，看在你亲自递的份上，碰杯声可不许变淡哦。",
+        "白水？唔……就当是中场给喉咙清清味，下一杯可得换点带劲的！"
+      ],
+      "lineSources": [
+        "原创拟写",
+        "原创拟写"
+      ]
+    },
+    {
+      "id": "hellmouth",
+      "romanceLineIndices": [
+        0
+      ],
+      "name": "地狱味美思",
+      "delta": 8,
+      "lines": [
+        "嘻嘻，开场第一杯归我啦～亲爱的，喝完这口今晚可别想从万魔殿全身而退咯？",
+        "先用味美思热热身！地狱的规矩就是——第一杯刚见底，第二杯就该排上队了！"
+      ],
+      "lineSources": [
+        "原创拟写",
+        "原创拟写"
+      ]
+    },
+    {
+      "id": "hellquila",
+      "romanceLineIndices": [
+        0
+      ],
+      "name": "地狱龙舌兰",
+      "delta": 14,
+      "lines": [
+        "欸嘿嘿，够带劲嘛！亲爱的，杯子可得拿稳哦——嗯？我说的当然是我自己啦！",
+        "嘶——好烈！就得这种直冲天灵盖的劲儿，才配叫万魔殿的招牌开胃酒嘛！"
+      ],
+      "lineSources": [
+        "原创拟写",
+        "原创拟写"
+      ]
+    },
+    {
+      "id": "hellspirytus",
+      "romanceLineIndices": [
+        0
+      ],
+      "name": "地狱生命之水",
+      "delta": 65,
+      "action": "puke",
+      "lines": [
+        "亲爱的……你这是想把恶魔直接灌到原地升天吗……唔、天花板怎么长出三个你了？！",
+        "名字听着像祝福，喝下去简直是地狱直通车——等等、我的胃在抗议啦！！"
+      ],
+      "lineSources": [
+        "原创拟写",
+        "原创拟写"
+      ]
+    },
+    {
+      "id": "lucifabsinthe",
+      "romanceLineIndices": [
+        0
+      ],
+      "name": "路西法苦艾酒",
+      "delta": 30,
+      "lines": [
+        "天堂还是地狱，哪边更好玩呀？亲爱的要是选我这边，那这杯苦艾就由我亲手喂咯～",
+        "这么张狂的酒名，不举高高干掉怎么行！……等等，再高我就够不着杯沿啦！"
+      ],
+      "lineSources": [
+        "原创拟写",
+        "原创拟写"
+      ]
+    },
+    {
+      "id": "belphemead",
+      "romanceLineIndices": [
+        0
+      ],
+      "name": "贝尔芬格蜂蜜酒",
+      "delta": 16,
+      "lines": [
+        "甜丝丝的，懒得动弹啦……亲爱的，剩下的事全都交给我好不好？嗯，包括发呆。",
+        "喝这杯连抬手都嫌费劲……要是酒杯能自己长脚飘到嘴边，那才叫人间天堂嘛～"
+      ],
+      "lineSources": [
+        "原创拟写",
+        "原创拟写"
+      ]
+    },
+    {
+      "id": "asmoretto",
+      "romanceLineIndices": [
+        0
+      ],
+      "name": "阿斯莫德杏仁酒",
+      "delta": 18,
+      "lines": [
+        "嘻嘻，亲爱的挑得真准～今晚是打算先把我灌醉，还是先看我脸红认输呀？",
+        "闻着甜得像陷阱，偏偏让人忍不住往里跳——恶魔最喜欢这种带着背德感的味道啦！"
+      ],
+      "lineSources": [
+        "原创拟写",
+        "原创拟写"
+      ]
+    },
+    {
+      "id": "satavodka",
+      "romanceLineIndices": [
+        0
+      ],
+      "name": "撒旦伏特加",
+      "delta": 28,
+      "lines": [
+        "亲爱的，今天谁惹你生气啦？把名字写在杯垫背面——我替你罚它去墙角站一整晚！",
+        "敬今天所有不顺眼的破事——统统去墙角罚站，谁也别想打扰这局酒！"
+      ],
+      "lineSources": [
+        "原创拟写",
+        "原创拟写"
+      ]
+    },
+    {
+      "id": "mammotreau",
+      "romanceLineIndices": [
+        0
+      ],
+      "name": "玛门君度",
+      "delta": 22,
+      "lines": [
+        "才喝到这儿眼神就变了呀，亲爱的～嘻嘻，是不是开始想玩点更刺激的啦？",
+        "这杯归我，碰杯的响声我们一人一半——你看，恶魔做买卖是不是超级公平？"
+      ],
+      "lineSources": [
+        "原创拟写",
+        "原创拟写"
+      ]
+    },
+    {
+      "id": "leviavit",
+      "romanceLineIndices": [
+        0
+      ],
+      "name": "利维坦阿夸维特",
+      "delta": 24,
+      "lines": [
+        "亲爱的，盯着酒瓶看这么久，它都要得意忘形了！杯子旁边不是还站着我嘛！",
+        "听见杯里哗啦啦响了吗？那肯定是冰块在里面打架，快倒进肚子里劝架吧！"
+      ],
+      "lineSources": [
+        "原创拟写",
+        "原创拟写"
+      ]
+    },
+    {
+      "id": "beelzebourbon",
+      "romanceLineIndices": [
+        0
+      ],
+      "name": "别西卜波本",
+      "delta": 26,
+      "lines": [
+        "光是一杯普通的怎么够满足你呀，亲爱的？再来一杯，今晚的酒单还长着呢～",
+        "嗯？酒单上怎么只剩一杯了？……哦，原来是我刚才顺手替你点完啦，欸嘿嘿！"
+      ],
+      "lineSources": [
+        "原创拟写",
+        "原创拟写"
+      ]
+    },
+    {
+      "id": "astaquila",
+      "romanceLineIndices": [
+        0
+      ],
+      "name": "阿斯塔龙舌兰",
+      "delta": 15,
+      "lines": [
+        "这杯喝下去我可要上头了哦，亲爱的～把我灌醉之后，你可得乖乖负起责任来！",
+        "举杯这么干脆？欸嘿嘿，那我也得拿出酒之恶魔的全部诚意，奉陪到底咯！"
+      ],
+      "lineSources": [
+        "原创拟写",
+        "原创拟写"
+      ]
+    }
+  ],
+  "lines": {
+    "romanceLineIndices": {
+      "morning": [0],
+      "evening": [0],
+      "idle_A": [0, 2],
+      "idle_B": [1, 2],
+      "innerThoughts": [0, 2],
+      "pokeMemory": [0],
+      "sleepStart": [1]
+    },
+    "morning": [
+      "早呀，亲爱的。一大早就来万魔殿报到，今天第一声碰杯归我了吧？",
+      "大清早劝酒太不讲武德？胡说，早起的恶魔才喝得到头杯酒嘛！"
+    ],
+    "afternoon": [
+      "下午茶只喝茶多没意思，往杯里添点万魔殿的邪恶配方才算下午嘛！",
+      "都说小酌怡情——那我每隔五分钟小酌一次，心情岂不是一直都在巅峰？"
+    ],
+    "evening": [
+      "天黑啦，万魔殿正式开张～亲爱的，今晚打算陪我喝到第几轮？",
+      "傍晚的酒最容易让人放下防备哦。嘻嘻，不信的话过来碰一杯试试？"
+    ],
+    "lateNight": [
+      "……这么晚还不肯放过自己呀？先别逞强了，今晚把烦恼寄存到吧台底下吧。",
+      "酒放久了叫陈酿，人熬太晚可会累坏的。不想努力的话，今晚就在我这儿躲一会儿吧。"
+    ],
+    "idle_A": [
+      "亲爱的，来啦。今天第一声碰杯，要不要留给我？",
+      "奇怪，酒杯明明没长脚，怎么每次我刚想偷懒，它就自己滑到我手边来啦？",
+      "盯着屏幕看那么久，它都要得意啦。偶尔也看看我嘛，就一下……好吧我会要第二下。"
+    ],
+    "idle_B": [
+      "欸嘿嘿，碰杯、碰杯——咦，怎么突然冒出两个杯沿呀？",
+      "嘻嘻，叫你一声亲爱的，能不能答应我两次呀～？",
+      "酒劲上来啦！刚才那声叮，是杯子在响，还是你的心跳呀？"
+    ],
+    "idle_C": [
+      "啊哈哈哈哈——万魔殿的地板又歪啦！杯子别跑呀……",
+      "咦……我明明只倒了一杯，怎么手边全是你的影子呀……",
+      "……你还在呀。……太好了。再多待一会儿嘛。"
+    ],
+    "innerThoughts": [
+      "（光是在这儿看着你，就已经比什么酒都让人上头了呢……）",
+      "（不用拼命证明什么啦……光是待在这里，你今天就已经拿满分了哦。）",
+      "（要是哪天敢不借着酒劲直球夸我……唔，我肯定会当场卡壳的吧。）"
+    ],
+    "pokeMemory": [
+      "嗯？想点单，还是想点我呀？",
+      "第二下啦，这是在跟恶魔私下碰杯吗？",
+      "第三下啦，酒杯也没你这么会敲。再敲我要收“诡计税”咯！",
+      "第四下啦！恶魔也有休息时间的，手指头先去旁边罚站！",
+      "先停一下，亲爱的。我也要喘口气。"
+    ],
+    "sleepStart": [
+      "酒杯先放这儿……恶魔也得趁着微醺打个盹儿……",
+      "唔……眼皮打架啦，先趴一会儿，不许趁我睡着偷溜哦……"
+    ],
+    "sleepRefuse": [
+      "唔……再五分钟……梦里那杯还没干完呢……",
+      "亲爱的……别抢被子……啊不对，别抢杯子……"
+    ],
+    "sleepEnd": [
+      "唔……醒啦。梦里那声干杯，留到现在才算数哦。",
+      "哈欠——睡醒第一眼就能看见你，今天开局不错嘛。"
+    ]
+  }
+}

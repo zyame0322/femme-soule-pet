@@ -1,0 +1,117 @@
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; overflow: hidden; background: transparent; }
+body {
+  padding: 3px;
+  font: 12px 'Microsoft YaHei UI', system-ui, sans-serif;
+  color: #fff0f8;
+}
+main {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  border-radius: 20px;
+  border: 1px solid #d4a359bc;
+  background: linear-gradient(115deg, #361b31f7, #180d20f2);
+  box-shadow: 0 1px 3px #160a1f80;
+  overflow: hidden;
+}
+#chat-compose {
+  display: flex;
+  align-items: center;
+  flex: 0 1 44px;
+  min-height: 28px;
+  padding-inline: 6px;
+  gap: 2px;
+}
+input {
+  flex: 1;
+  min-width: 0;
+  padding: 3px;
+  border: none;
+  background: transparent;
+  outline: none;
+  font: inherit;
+  font-size: 14px;
+  color: inherit;
+  caret-color: #ffb6d5;
+}
+input::placeholder { color: #d7bcd2; }
+button {
+  display: grid;
+  place-items: center;
+  width: 25px;
+  height: 26px;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  user-select: none;
+  cursor: pointer;
+  font: inherit;
+  font-size: 14px;
+  color: #ffda9f;
+  background: transparent;
+}
+button:focus-visible, #chat-history:focus-visible { outline: 1px solid #ffd392; outline-offset: -1px; }
+button:enabled:hover, button[aria-expanded="true"] { background: #ffacd933; }
+button:disabled { opacity: .55; cursor: default; }
+#chat-close { color: #f2d5e6; font-size: 20px; }
+#chat-send {
+  width: 42px;
+  font-size: 12px;
+  font-weight: 600;
+  color: #41182f;
+  background: #ffb6d5;
+}
+#chat-send:enabled:hover { background: #ffd0e4; }
+#chat-status {
+  flex: none;
+  max-height: calc(100% - 28px);
+  overflow-y: auto;
+  padding-inline: 8px;
+  color: #ffdbad;
+  font-size: 11px;
+  line-height: 16px;
+  text-align: center;
+  user-select: none;
+}
+#chat-history {
+  flex: 1 1 0;
+  min-height: 0;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: #f7b8d56b transparent;
+  padding: 10px;
+  border-bottom: 1px solid #ffdbad30;
+  user-select: text;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  line-height: 1.55;
+}
+#chat-history:empty::before { content: "还没有对话"; color: #d7bcd2; }
+#chat-history div {
+  width: fit-content;
+  max-width: 90%;
+  padding: 5px 9px;
+  background: #ffffff14;
+  border-radius: 12px 12px 12px 2px;
+}
+#chat-history div + div { margin-top: 7px; }
+#chat-history .chat-user {
+  margin-left: auto;
+  border-radius: 12px 12px 2px 12px;
+  background: #ffacd92e;
+  color: #ffd3e5;
+}
+@media (prefers-reduced-motion: no-preference) {
+  #chat-history:not([hidden]) { animation: unfold .15s ease-out; }
+  @keyframes unfold { from { opacity: 0; transform: translateY(5px); } }
+}
+@media (max-width: 240px) {
+  #chat-compose { padding-inline: 2px; gap: 0; }
+  button { width: 20px; }
+  #chat-send { width: 32px; }
+}
+@media (max-width: 285px) {
+  #chat-status { padding-inline: 3px; font-size: 10px; }
+}

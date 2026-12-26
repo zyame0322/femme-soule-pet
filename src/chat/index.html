@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; base-uri 'none'; form-action 'none';" />
+  <title>和梵·醺儿聊聊</title>
+  <link rel="stylesheet" href="./chat.css" />
+</head>
+<body>
+  <main aria-label="和梵·醺儿聊聊">
+    <div id="chat-history" role="log" aria-label="最近对话" tabindex="0" hidden></div>
+    <div id="chat-compose">
+      <button id="chat-toggle" type="button" aria-controls="chat-history" aria-expanded="false" aria-label="展开最近对话" title="展开最近对话">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M3 11a9 9 0 1 1 2 7M3 5v6h6M12 7v5l3 2" />
+        </svg>
+      </button>
+      <input id="chat-input" type="text" placeholder="说句话…" maxlength="400" aria-label="聊天内容" autocomplete="off" spellcheck="false" />
+      <button id="chat-voice" type="button" aria-label="系统听写" title="Windows 系统听写 (Win + H)">🎙️</button>
+      <button id="chat-send" type="button" disabled>发送</button>
+      <button id="chat-settings" type="button" aria-label="AI 与本机接口" title="AI 与本机接口">⚙️</button>
+      <button id="chat-close" type="button" aria-label="收起聊天" title="收起聊天 (Esc)">×</button>
+    </div>
+    <div id="chat-status" role="status" hidden></div>
+  </main>
+  <script type="module" src="./chat-app.js"></script>
+</body>
+</html>

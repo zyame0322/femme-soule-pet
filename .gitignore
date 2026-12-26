@@ -1,0 +1,22 @@
+# Dependencies & build outputs
+node_modules/
+dist/
+out/
+
+# Downloaded or generated local media packs (see README & Releases)
+pet-packs/*/media/
+pet-packs/*/webm/
+pet-packs/*/audio/
+pet-packs/*/sprites/
+pet-packs/*/preview.html
+
+# User local runtime data (encrypted API keys, window position, local overrides)
+user-data/
+config/local.config.jsonc
+config/local.config.jsonc.*.tmp
+
+# Logs & OS clutter
+*.log
+.DS_Store
+Thumbs.db
+desktop.ini

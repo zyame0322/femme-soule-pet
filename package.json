@@ -1,0 +1,24 @@
+{
+  "name": "femme-soule-pet",
+  "version": "0.1.0",
+  "description": "梵·醺儿独立 Electron 桌宠，支持透明 WebM 和 SpriteSheet 角色包热切换、拖拽弹射、虚拟投喂和专注计时",
+  "main": "src/main/index.js",
+  "private": true,
+  "license": "MIT",
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "scripts": {
+    "start": "electron .",
+    "dev": "electron . --dev",
+    "build:portable": "electron-builder --win portable --x64 --config electron-builder.yml",
+    "check:syntax": "node scripts/check_syntax.mjs",
+    "test": "node --test tests/*.test.js",
+    "pack:validate": "node scripts/validate_pack.mjs"
+  },
+  "dependencies": {},
+  "devDependencies": {
+    "electron": "^45.7.0",
+    "electron-builder": "^26.18.1"
+  }
+}

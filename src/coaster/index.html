@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; base-uri 'none'; form-action 'none';" />
+  <title>梵·醺儿 · 吧台杯垫</title>
+  <link rel="stylesheet" href="./coaster.css" />
+</head>
+<body>
+  <div id="hud-pill" class="hidden" role="group" aria-label="吧台杯垫">
+    <span id="coaster-grip" title="拖动杯垫" aria-hidden="true">⠿</span>
+    <span id="coaster-weather" class="hidden"></span>
+    <span id="hud-sub-wrap" class="hidden"><span id="hud-sub" class="hidden"></span></span>
+    <button type="button" id="pending-hint" class="hidden"></button>
+    <button type="button" id="coaster-focus" class="hidden" title="收杯专注" aria-label="收杯专注">⏳</button>
+    <button type="button" id="coaster-chat" title="和她聊聊" aria-label="和她聊聊">💬</button>
+    <button type="button" id="coaster-toggle" title="收起杯垫" aria-label="收起杯垫">‹</button>
+  </div>
+  <script type="module" src="./coaster-app.js"></script>
+</body>
+</html>
